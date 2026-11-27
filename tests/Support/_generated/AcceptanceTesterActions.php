@@ -1,4 +1,4 @@
-<?php  //[STAMP] 174598c1ab4ea5f82cf0cddcc8797a4f
+<?php  //[STAMP] 845048d216b2d18b2ca978428d973f73
 // phpcs:ignoreFile
 namespace Tests\Support\_generated;
 
@@ -5850,6 +5850,645 @@ trait AcceptanceTesterActions
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
+     * Make sure you are connected to the right database.
+     *
+     * ```php
+     * <?php
+     * $I->seeNumRecords(2, 'users');   //executed on default database
+     * $I->amConnectedToDatabase('db_books');
+     * $I->seeNumRecords(30, 'books');  //executed on db_books database
+     * //All the next queries will be on db_books
+     * ```
+     *
+     * @throws ModuleConfigException
+     * @see \Codeception\Module\Db::amConnectedToDatabase()
+     */
+    public function amConnectedToDatabase(string $databaseKey): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Condition('amConnectedToDatabase', func_get_args()));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Can be used with a callback if you don't want to change the current database in your test.
+     *
+     * ```php
+     * <?php
+     * $I->seeNumRecords(2, 'users');   //executed on default database
+     * $I->performInDatabase('db_books', function($I) {
+     *     $I->seeNumRecords(30, 'books');  //executed on db_books database
+     * });
+     * $I->seeNumRecords(2, 'users');  //executed on default database
+     * ```
+     * List of actions can be pragmatically built using `Codeception\Util\ActionSequence`:
+     *
+     * ```php
+     * <?php
+     * $I->performInDatabase('db_books', ActionSequence::build()
+     *     ->seeNumRecords(30, 'books')
+     * );
+     * ```
+     * Alternatively an array can be used:
+     *
+     * ```php
+     * $I->performInDatabase('db_books', ['seeNumRecords' => [30, 'books']]);
+     * ```
+     *
+     * Choose the syntax you like the most and use it,
+     *
+     * Actions executed from array or ActionSequence will print debug output for actions, and adds an action name to
+     * exception on failure.
+     *
+     * @param $databaseKey
+     * @param ActionSequence|array|callable $actions
+     * @throws ModuleConfigException
+     * @see \Codeception\Module\Db::performInDatabase()
+     */
+    public function performInDatabase($databaseKey, $actions): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('performInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     * Can be used with a callback if you don't want to change the current database in your test.
+     *
+     * ```php
+     * <?php
+     * $I->seeNumRecords(2, 'users');   //executed on default database
+     * $I->performInDatabase('db_books', function($I) {
+     *     $I->seeNumRecords(30, 'books');  //executed on db_books database
+     * });
+     * $I->seeNumRecords(2, 'users');  //executed on default database
+     * ```
+     * List of actions can be pragmatically built using `Codeception\Util\ActionSequence`:
+     *
+     * ```php
+     * <?php
+     * $I->performInDatabase('db_books', ActionSequence::build()
+     *     ->seeNumRecords(30, 'books')
+     * );
+     * ```
+     * Alternatively an array can be used:
+     *
+     * ```php
+     * $I->performInDatabase('db_books', ['seeNumRecords' => [30, 'books']]);
+     * ```
+     *
+     * Choose the syntax you like the most and use it,
+     *
+     * Actions executed from array or ActionSequence will print debug output for actions, and adds an action name to
+     * exception on failure.
+     *
+     * @param $databaseKey
+     * @param ActionSequence|array|callable $actions
+     * @throws ModuleConfigException
+     * @see \Codeception\Module\Db::performInDatabase()
+     */
+    public function tryToPerformInDatabase($databaseKey, $actions): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('performInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes performInDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::performInDatabase()
+     */
+    public function retryPerformInDatabase($databaseKey, $actions) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('performInDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Inserts an SQL record into a database. This record will be erased after the test,
+     * unless you've configured "skip_cleanup_if_failed", and the test fails.
+     *
+     * ```php
+     * <?php
+     * $I->haveInDatabase('users', ['name' => 'miles', 'email' => 'miles@davis.com']);
+     * ```
+     * @see \Codeception\Module\Db::haveInDatabase()
+     */
+    public function haveInDatabase(string $table, array $data): int {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('haveInDatabase', func_get_args()));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Asserts that a row with the given column values exists.
+     * Provide table name and column values.
+     *
+     * ```php
+     * <?php
+     * $I->seeInDatabase('users', ['name' => 'Davert', 'email' => 'davert@mail.com']);
+     * ```
+     * Fails if no such user found.
+     *
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $I->seeInDatabase('posts', ['num_comments >=' => '0']);
+     * $I->seeInDatabase('users', ['email like' => 'miles@davis.com']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     * @see \Codeception\Module\Db::seeInDatabase()
+     */
+    public function seeInDatabase(string $table, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Assertion('seeInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Conditional Assertion: Test won't be stopped on fail
+     * Asserts that a row with the given column values exists.
+     * Provide table name and column values.
+     *
+     * ```php
+     * <?php
+     * $I->seeInDatabase('users', ['name' => 'Davert', 'email' => 'davert@mail.com']);
+     * ```
+     * Fails if no such user found.
+     *
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $I->seeInDatabase('posts', ['num_comments >=' => '0']);
+     * $I->seeInDatabase('users', ['email like' => 'miles@davis.com']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     * @see \Codeception\Module\Db::seeInDatabase()
+     */
+    public function canSeeInDatabase(string $table, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\ConditionalAssertion('seeInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     * Asserts that a row with the given column values exists.
+     * Provide table name and column values.
+     *
+     * ```php
+     * <?php
+     * $I->seeInDatabase('users', ['name' => 'Davert', 'email' => 'davert@mail.com']);
+     * ```
+     * Fails if no such user found.
+     *
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $I->seeInDatabase('posts', ['num_comments >=' => '0']);
+     * $I->seeInDatabase('users', ['email like' => 'miles@davis.com']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     * @see \Codeception\Module\Db::seeInDatabase()
+     */
+    public function tryToSeeInDatabase(string $table, array $criteria = []): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seeInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes seeInDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::seeInDatabase()
+     */
+    public function retrySeeInDatabase(string $table, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seeInDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Asserts that the given number of records were found in the database.
+     *
+     * ```php
+     * <?php
+     * $I->seeNumRecords(1, 'users', ['name' => 'davert'])
+     * ```
+     *
+     * @param int $expectedNumber Expected number
+     * @param string $table Table name
+     * @param array $criteria Search criteria [Optional]
+     * @see \Codeception\Module\Db::seeNumRecords()
+     */
+    public function seeNumRecords(int $expectedNumber, string $table, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Assertion('seeNumRecords', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Conditional Assertion: Test won't be stopped on fail
+     * Asserts that the given number of records were found in the database.
+     *
+     * ```php
+     * <?php
+     * $I->seeNumRecords(1, 'users', ['name' => 'davert'])
+     * ```
+     *
+     * @param int $expectedNumber Expected number
+     * @param string $table Table name
+     * @param array $criteria Search criteria [Optional]
+     * @see \Codeception\Module\Db::seeNumRecords()
+     */
+    public function canSeeNumRecords(int $expectedNumber, string $table, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\ConditionalAssertion('seeNumRecords', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     * Asserts that the given number of records were found in the database.
+     *
+     * ```php
+     * <?php
+     * $I->seeNumRecords(1, 'users', ['name' => 'davert'])
+     * ```
+     *
+     * @param int $expectedNumber Expected number
+     * @param string $table Table name
+     * @param array $criteria Search criteria [Optional]
+     * @see \Codeception\Module\Db::seeNumRecords()
+     */
+    public function tryToSeeNumRecords(int $expectedNumber, string $table, array $criteria = []): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seeNumRecords', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes seeNumRecords and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::seeNumRecords()
+     */
+    public function retrySeeNumRecords(int $expectedNumber, string $table, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seeNumRecords', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Effect is opposite to ->seeInDatabase
+     *
+     * Asserts that there is no record with the given column values in a database.
+     * Provide table name and column values.
+     *
+     * ``` php
+     * <?php
+     * $I->dontSeeInDatabase('users', ['name' => 'Davert', 'email' => 'davert@mail.com']);
+     * ```
+     * Fails if such user was found.
+     *
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $I->dontSeeInDatabase('posts', ['num_comments >=' => '0']);
+     * $I->dontSeeInDatabase('users', ['email like' => 'miles%']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     * @see \Codeception\Module\Db::dontSeeInDatabase()
+     */
+    public function dontSeeInDatabase(string $table, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('dontSeeInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Conditional Assertion: Test won't be stopped on fail
+     * Effect is opposite to ->seeInDatabase
+     *
+     * Asserts that there is no record with the given column values in a database.
+     * Provide table name and column values.
+     *
+     * ``` php
+     * <?php
+     * $I->dontSeeInDatabase('users', ['name' => 'Davert', 'email' => 'davert@mail.com']);
+     * ```
+     * Fails if such user was found.
+     *
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $I->dontSeeInDatabase('posts', ['num_comments >=' => '0']);
+     * $I->dontSeeInDatabase('users', ['email like' => 'miles%']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     * @see \Codeception\Module\Db::dontSeeInDatabase()
+     */
+    public function cantSeeInDatabase(string $table, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\ConditionalAssertion('dontSeeInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     * Effect is opposite to ->seeInDatabase
+     *
+     * Asserts that there is no record with the given column values in a database.
+     * Provide table name and column values.
+     *
+     * ``` php
+     * <?php
+     * $I->dontSeeInDatabase('users', ['name' => 'Davert', 'email' => 'davert@mail.com']);
+     * ```
+     * Fails if such user was found.
+     *
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $I->dontSeeInDatabase('posts', ['num_comments >=' => '0']);
+     * $I->dontSeeInDatabase('users', ['email like' => 'miles%']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     * @see \Codeception\Module\Db::dontSeeInDatabase()
+     */
+    public function tryToDontSeeInDatabase(string $table, array $criteria = []): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('dontSeeInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes dontSeeInDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::dontSeeInDatabase()
+     */
+    public function retryDontSeeInDatabase(string $table, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('dontSeeInDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Fetches all values from the column in database.
+     * Provide table name, desired column and criteria.
+     *
+     * ``` php
+     * <?php
+     * $mails = $I->grabColumnFromDatabase('users', 'email', ['name' => 'RebOOter']);
+     * ```
+     * @see \Codeception\Module\Db::grabColumnFromDatabase()
+     */
+    public function grabColumnFromDatabase(string $table, string $column, array $criteria = []): array {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('grabColumnFromDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes grabColumnFromDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::grabColumnFromDatabase()
+     */
+    public function retryGrabColumnFromDatabase(string $table, string $column, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('grabColumnFromDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Fetches a single column value from a database.
+     * Provide table name, desired column and criteria.
+     *
+     * ``` php
+     * <?php
+     * $mail = $I->grabFromDatabase('users', 'email', ['name' => 'Davert']);
+     * ```
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $postNum = $I->grabFromDatabase('posts', 'num_comments', ['num_comments >=' => 100]);
+     * $mail = $I->grabFromDatabase('users', 'email', ['email like' => 'miles%']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     *
+     * @return mixed Returns a single column value or false
+     * @see \Codeception\Module\Db::grabFromDatabase()
+     */
+    public function grabFromDatabase(string $table, string $column, array $criteria = []) {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('grabFromDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes grabFromDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::grabFromDatabase()
+     */
+    public function retryGrabFromDatabase(string $table, string $column, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('grabFromDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Fetches a whole entry from a database.
+     * Make the test fail if the entry is not found.
+     * Provide table name, desired column and criteria.
+     *
+     * ``` php
+     * <?php
+     * $mail = $I->grabEntryFromDatabase('users', ['name' => 'Davert']);
+     * ```
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $post = $I->grabEntryFromDatabase('posts', ['num_comments >=' => 100]);
+     * $user = $I->grabEntryFromDatabase('users', ['email like' => 'miles%']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     *
+     * @return array Returns a single entry value
+     * @throws PDOException|Exception
+     * @see \Codeception\Module\Db::grabEntryFromDatabase()
+     */
+    public function grabEntryFromDatabase(string $table, array $criteria = []): array {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('grabEntryFromDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes grabEntryFromDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::grabEntryFromDatabase()
+     */
+    public function retryGrabEntryFromDatabase(string $table, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('grabEntryFromDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Fetches a set of entries from a database.
+     * Provide table name and criteria.
+     *
+     * ``` php
+     * <?php
+     * $mail = $I->grabEntriesFromDatabase('users', ['name' => 'Davert']);
+     * ```
+     * Comparison expressions can be used as well:
+     *
+     * ```php
+     * <?php
+     * $post = $I->grabEntriesFromDatabase('posts', ['num_comments >=' => 100]);
+     * $user = $I->grabEntriesFromDatabase('users', ['email like' => 'miles%']);
+     * ```
+     *
+     * Supported operators: `<`, `>`, `>=`, `<=`, `!=`, `like`.
+     *
+     * @return array<array<string, mixed>> Returns an array of all matched rows
+     * @throws PDOException|Exception
+     * @see \Codeception\Module\Db::grabEntriesFromDatabase()
+     */
+    public function grabEntriesFromDatabase(string $table, array $criteria = []): array {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('grabEntriesFromDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes grabEntriesFromDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::grabEntriesFromDatabase()
+     */
+    public function retryGrabEntriesFromDatabase(string $table, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('grabEntriesFromDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Returns the number of rows in a database
+     *
+     * @param string $table    Table name
+     * @param array  $criteria Search criteria [Optional]
+     * @return int
+     * @see \Codeception\Module\Db::grabNumRecords()
+     */
+    public function grabNumRecords(string $table, array $criteria = []): int {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('grabNumRecords', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes grabNumRecords and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::grabNumRecords()
+     */
+    public function retryGrabNumRecords(string $table, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('grabNumRecords', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * Update an SQL record into a database.
+     *
+     * ```php
+     * <?php
+     * $I->updateInDatabase('users', ['isAdmin' => true], ['email' => 'miles@davis.com']);
+     * ```
+     * @see \Codeception\Module\Db::updateInDatabase()
+     */
+    public function updateInDatabase(string $table, array $data, array $criteria = []): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('updateInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     * Update an SQL record into a database.
+     *
+     * ```php
+     * <?php
+     * $I->updateInDatabase('users', ['isAdmin' => true], ['email' => 'miles@davis.com']);
+     * ```
+     * @see \Codeception\Module\Db::updateInDatabase()
+     */
+    public function tryToUpdateInDatabase(string $table, array $data, array $criteria = []): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('updateInDatabase', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes updateInDatabase and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Codeception\Module\Db::updateInDatabase()
+     */
+    public function retryUpdateInDatabase(string $table, array $data, array $criteria = []) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('updateInDatabase', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
      * Handles and checks throwables (Exceptions/Errors) called inside the callback function.
      * Either throwable class name or throwable instance should be provided.
      *
@@ -11236,7 +11875,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
      */
-    public function cliqueoElCampo(string $selector, int $timeout = 20): void {
+    public function cliqueoElCampo(string $selector, int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('cliqueoElCampo', func_get_args()));
     }
     /**
@@ -11246,7 +11885,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
      */
-    public function tryToCliqueoElCampo(string $selector, int $timeout = 20): bool {
+    public function tryToCliqueoElCampo(string $selector, int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cliqueoElCampo', func_get_args()));
     }
     /**
@@ -11258,7 +11897,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
      */
-    public function retryCliqueoElCampo(string $selector, int $timeout = 20) {
+    public function retryCliqueoElCampo(string $selector, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('cliqueoElCampo', func_get_args(), $retryNum, $retryInterval));
@@ -11271,7 +11910,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
      */
-    public function llenoElCampo(string $selector, string $valor, int $timeout = 20): void {
+    public function llenoElCampo(string $selector, string $valor, int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('llenoElCampo', func_get_args()));
     }
     /**
@@ -11281,7 +11920,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
      */
-    public function tryToLlenoElCampo(string $selector, string $valor, int $timeout = 20): bool {
+    public function tryToLlenoElCampo(string $selector, string $valor, int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('llenoElCampo', func_get_args()));
     }
     /**
@@ -11293,7 +11932,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
      */
-    public function retryLlenoElCampo(string $selector, string $valor, int $timeout = 20) {
+    public function retryLlenoElCampo(string $selector, string $valor, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('llenoElCampo', func_get_args(), $retryNum, $retryInterval));
@@ -11306,7 +11945,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
      */
-    public function seleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 20): void {
+    public function seleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcion', func_get_args()));
     }
     /**
@@ -11316,7 +11955,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
      */
-    public function tryToSeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 20): bool {
+    public function tryToSeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcion', func_get_args()));
     }
     /**
@@ -11328,7 +11967,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
      */
-    public function retrySeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 20) {
+    public function retrySeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcion', func_get_args(), $retryNum, $retryInterval));
@@ -11341,7 +11980,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::abroElModal()
      */
-    public function abroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 20): void {
+    public function abroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('abroElModal', func_get_args()));
     }
     /**
@@ -11351,7 +11990,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::abroElModal()
      */
-    public function tryToAbroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 20): bool {
+    public function tryToAbroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('abroElModal', func_get_args()));
     }
     /**
@@ -11363,7 +12002,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::abroElModal()
      */
-    public function retryAbroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 20) {
+    public function retryAbroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('abroElModal', func_get_args(), $retryNum, $retryInterval));
@@ -11376,7 +12015,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::cierroElModal()
      */
-    public function cierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 20): void {
+    public function cierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('cierroElModal', func_get_args()));
     }
     /**
@@ -11386,7 +12025,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::cierroElModal()
      */
-    public function tryToCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 20): bool {
+    public function tryToCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cierroElModal', func_get_args()));
     }
     /**
@@ -11398,7 +12037,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::cierroElModal()
      */
-    public function retryCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 20) {
+    public function retryCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('cierroElModal', func_get_args(), $retryNum, $retryInterval));
@@ -11411,7 +12050,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
      */
-    public function confirmoLaAlertaSweetAlert(int $timeout = 20): void {
+    public function confirmoLaAlertaSweetAlert(int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('confirmoLaAlertaSweetAlert', func_get_args()));
     }
     /**
@@ -11421,7 +12060,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
      */
-    public function tryToConfirmoLaAlertaSweetAlert(int $timeout = 20): bool {
+    public function tryToConfirmoLaAlertaSweetAlert(int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('confirmoLaAlertaSweetAlert', func_get_args()));
     }
     /**
@@ -11433,7 +12072,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
      */
-    public function retryConfirmoLaAlertaSweetAlert(int $timeout = 20) {
+    public function retryConfirmoLaAlertaSweetAlert(int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('confirmoLaAlertaSweetAlert', func_get_args(), $retryNum, $retryInterval));
@@ -11446,7 +12085,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::canceloLaAlertaSweetAlert()
      */
-    public function canceloLaAlertaSweetAlert(int $timeout = 20): void {
+    public function canceloLaAlertaSweetAlert(int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('canceloLaAlertaSweetAlert', func_get_args()));
     }
     /**
@@ -11456,7 +12095,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::canceloLaAlertaSweetAlert()
      */
-    public function tryToCanceloLaAlertaSweetAlert(int $timeout = 20): bool {
+    public function tryToCanceloLaAlertaSweetAlert(int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('canceloLaAlertaSweetAlert', func_get_args()));
     }
     /**
@@ -11468,7 +12107,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::canceloLaAlertaSweetAlert()
      */
-    public function retryCanceloLaAlertaSweetAlert(int $timeout = 20) {
+    public function retryCanceloLaAlertaSweetAlert(int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('canceloLaAlertaSweetAlert', func_get_args(), $retryNum, $retryInterval));
@@ -11481,7 +12120,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::veoElTexto()
      */
-    public function veoElTexto(string $texto, ?string $selector = NULL, int $timeout = 20): void {
+    public function veoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10): void {
         $this->getScenario()->runStep(new \Codeception\Step\Action('veoElTexto', func_get_args()));
     }
     /**
@@ -11491,7 +12130,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::veoElTexto()
      */
-    public function tryToVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 20): bool {
+    public function tryToVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10): bool {
         return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoElTexto', func_get_args()));
     }
     /**
@@ -11503,7 +12142,7 @@ trait AcceptanceTesterActions
      *
      * @see \Tests\Support\Helper\Acceptance::veoElTexto()
      */
-    public function retryVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 20) {
+    public function retryVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoElTexto', func_get_args(), $retryNum, $retryInterval));
@@ -11577,5 +12216,425 @@ trait AcceptanceTesterActions
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('scroleoHastaElElemento', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     */
+    public function veoElElemento(string $selector, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('veoElElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     */
+    public function tryToVeoElElemento(string $selector, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoElElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes veoElElemento and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     */
+    public function retryVeoElElemento(string $selector, int $timeout = 10) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoElElemento', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueCargueElJS()
+     */
+    public function esperoQueCargueElJS(int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('esperoQueCargueElJS', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueCargueElJS()
+     */
+    public function tryToEsperoQueCargueElJS(int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('esperoQueCargueElJS', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes esperoQueCargueElJS and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueCargueElJS()
+     */
+    public function retryEsperoQueCargueElJS(int $timeout = 15) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoQueCargueElJS', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     */
+    public function meRedireccionoA(string $url, $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('meRedireccionoA', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     */
+    public function tryToMeRedireccionoA(string $url, $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('meRedireccionoA', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes meRedireccionoA and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     */
+    public function retryMeRedireccionoA(string $url, $timeout = 15) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('meRedireccionoA', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     */
+    public function inicioSesion(): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('inicioSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     */
+    public function tryToInicioSesion(): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('inicioSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes inicioSesion and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     */
+    public function retryInicioSesion() {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('inicioSesion', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     */
+    public function cierroSesion(): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('cierroSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     */
+    public function tryToCierroSesion(): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cierroSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes cierroSesion and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     */
+    public function retryCierroSesion() {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cierroSesion', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     */
+    public function hagoUnaCapturaDePantalla(string $pathCapturaPantalla): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('hagoUnaCapturaDePantalla', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     */
+    public function tryToHagoUnaCapturaDePantalla(string $pathCapturaPantalla): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('hagoUnaCapturaDePantalla', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes hagoUnaCapturaDePantalla and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     */
+    public function retryHagoUnaCapturaDePantalla(string $pathCapturaPantalla) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('hagoUnaCapturaDePantalla', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoElAtributoDelElemento()
+     */
+    public function obtengoElAtributoDelElemento(string $selector, string $atributo): string {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('obtengoElAtributoDelElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoElAtributoDelElemento()
+     */
+    public function tryToObtengoElAtributoDelElemento(string $selector, string $atributo): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('obtengoElAtributoDelElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes obtengoElAtributoDelElemento and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoElAtributoDelElemento()
+     */
+    public function retryObtengoElAtributoDelElemento(string $selector, string $atributo) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('obtengoElAtributoDelElemento', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoSiTieneLaClaseCss()
+     */
+    public function veoSiTieneLaClaseCss(string $selector, string $clase): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('veoSiTieneLaClaseCss', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoSiTieneLaClaseCss()
+     */
+    public function tryToVeoSiTieneLaClaseCss(string $selector, string $clase): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoSiTieneLaClaseCss', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes veoSiTieneLaClaseCss and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoSiTieneLaClaseCss()
+     */
+    public function retryVeoSiTieneLaClaseCss(string $selector, string $clase) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoSiTieneLaClaseCss', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoSiLaPropDelElementoEsIgualA()
+     */
+    public function veoSiLaPropDelElementoEsIgualA(string $selectorElemento, string $propiedad, string $valor): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('veoSiLaPropDelElementoEsIgualA', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoSiLaPropDelElementoEsIgualA()
+     */
+    public function tryToVeoSiLaPropDelElementoEsIgualA(string $selectorElemento, string $propiedad, string $valor): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoSiLaPropDelElementoEsIgualA', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes veoSiLaPropDelElementoEsIgualA and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoSiLaPropDelElementoEsIgualA()
+     */
+    public function retryVeoSiLaPropDelElementoEsIgualA(string $selectorElemento, string $propiedad, string $valor) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoSiLaPropDelElementoEsIgualA', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     */
+    public function seleccionoLaOpcionDelSidebar(string $ultimoTxtHref) {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcionDelSidebar', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     */
+    public function tryToSeleccionoLaOpcionDelSidebar(string $ultimoTxtHref): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcionDelSidebar', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes seleccionoLaOpcionDelSidebar and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     */
+    public function retrySeleccionoLaOpcionDelSidebar(string $ultimoTxtHref) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcionDelSidebar', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::elElementoSePuedeVer()
+     */
+    public function elElementoSePuedeVer(string $selector): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('elElementoSePuedeVer', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::elElementoSePuedeVer()
+     */
+    public function tryToElElementoSePuedeVer(string $selector): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('elElementoSePuedeVer', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes elElementoSePuedeVer and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::elElementoSePuedeVer()
+     */
+    public function retryElElementoSePuedeVer(string $selector) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('elElementoSePuedeVer', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoLaPropiedadOAtributo()
+     */
+    public function obtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo) {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('obtengoLaPropiedadOAtributo', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoLaPropiedadOAtributo()
+     */
+    public function tryToObtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('obtengoLaPropiedadOAtributo', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes obtengoLaPropiedadOAtributo and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoLaPropiedadOAtributo()
+     */
+    public function retryObtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('obtengoLaPropiedadOAtributo', func_get_args(), $retryNum, $retryInterval));
     }
 }

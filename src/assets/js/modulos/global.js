@@ -2119,29 +2119,34 @@ async function recalcularTotalesPedido() {
   //Total delivery
   let kmR = $('#modalPagoUbicacion').find('#inputKilometrosTotales').val();
   let distanciaKM = Math.ceil(parseFloat(kmR != '' ? kmR : 0));
-  let ruta = await pedirDatosAjax({
-    'modulo': 'rutas',
-    'datosPe': {
-      'accion': 'listar',
-    },
-    funcionBusqueda: (rutas) => {
-      return rutas.find(r => (r.minimo_km_ruta <= distanciaKM && r.maximo_km_ruta >= distanciaKM))
-    }
-  })
-  if (!ruta) {
-    return alertasAjax({
-      'tipo': 'simple',
-      'titulo': 'No hay rutas disponibles',
-      'texto': 'Actualmente no existen rutas estipuladas para esa ubicacion',
-      'icono': 'warning'
+  let subtotalEnvio = 0;
+  if (totalItems > 0 && distanciaKM > 0) {
+    let ruta = await pedirDatosAjax({
+      'modulo': 'rutas',
+      'datosPe': {
+        'accion': 'listar',
+      },
+      funcionBusqueda: (rutas) => {
+        return rutas.find(r => (r.minimo_km_ruta <= distanciaKM && r.maximo_km_ruta >= distanciaKM))
+      }
     })
+    if (!ruta) {
+      return alertasAjax({
+        'tipo': 'simple',
+        'titulo': 'No hay rutas disponibles',
+        'texto': 'Actualmente no existen rutas estipuladas para esa ubicacion',
+        'icono': 'warning'
+      })
+    }
+    let precioKm = parseFloat(ruta.precio_ruta);
+    if (tipoMoneda == 'bs') precioKm *= parseFloat(precioDolar);
+    subtotalEnvio = parseFloat((distanciaKM * precioKm));
+    $('#inputPrecioPorKm').val(precioKm.toFixed(2));
+    $('#inputSubtotalEnvio').val(subtotalEnvio.toFixed(2));
+  } else {
+    $('#inputPrecioPorKm').val('0.00');
+    $('#inputSubtotalEnvio').val('0.00');
   }
-  let precioKm = parseFloat(ruta.precio_ruta);
-
-  if (tipoMoneda == 'bs') precioKm *= parseFloat(precioDolar);
-  const subtotalEnvio = parseFloat((distanciaKM * precioKm));
-  $('#inputPrecioPorKm').val(precioKm.toFixed(2));
-  $('#inputSubtotalEnvio').val(subtotalEnvio.toFixed(2));
 
   // Calculo pagos
   let totalCancelado = 0;
@@ -2719,18 +2724,19 @@ function initSidebar() {
     $("body").addClass("sidebar-closed");
   })
 
-  $(document).off('click', '.sidebar-menu li')
-  $(document).on('click', '.sidebar-menu li', async function (e) {
+  $(document).off('click', '.sidebar-menu a.aSidebar')
+  $(document).on('click', '.sidebar-menu a.aSidebar', async function (e) {
     e.preventDefault();
     e.stopPropagation();
-    let a = $(this).find('a')
     let dirA = window.location.href.split('#')[0];
-    let dirN = $(a).attr('href');
+    let dirN = $(this).attr('href');
     if (dirN == dirA) return;
     let direccion = (dirN).split('/');
     let modulo = direccion[4];
 
-    let respuesta = await fetch(rutaAbsoluta + modulo);
+    let respuesta = await fetch(rutaAbsoluta + modulo, {
+      credentials: 'same-origin'
+    });
     respuesta = await respuesta.text();
     try {
       respuesta = await JSON.parse(respuesta);
@@ -2744,7 +2750,7 @@ function initSidebar() {
         'icono': 'error'
       });
     }
-    cambiarEstadoLiSidebar.call(this);
+    cambiarEstadoLiSidebar.call($(this).closest('li')[0]);
     window.location.href = dirN;
   });
 

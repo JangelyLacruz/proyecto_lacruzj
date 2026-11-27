@@ -7,23 +7,11 @@ namespace Tests\Acceptance\humo;
 use Tests\Support\AcceptanceTester;
 
 final class pruebasInterfazInventarioCest {
-
+  public function inicioLaSesion(AcceptanceTester $I): void {
+    $I->inicioSesion();
+    $I->seleccionoLaOpcionDelSidebar('/inventario');
+  }
   public function verificarElementosInventario(AcceptanceTester $I): void {
-    $I->amOnPage('/');
-    $I->resetCookie('JLACRUZ');
-    $I->setCookie('TEMP', 'true');
-
-    $I->amOnPage('/usuarios/login');
-    $I->fillField('input[name="usuario_usuario"]', 'Ander123');
-    $I->fillField('input[name="contrasena1_usuario"]', 'David01*');
-    $I->click('form.formularioAjax.login button[type="submit"]');
-    $I->confirmoLaAlertaSweetAlert();
-    $I->waitForJS(
-      "return window.location.href.includes('/reportes') || window.location.href.includes('/dashboard') || window.location.href.includes('/home');",
-      30
-    );
-    $I->amOnPage('/inventario');
-    $I->seeInCurrentUrl('/inventario');
 
     $elementosBase = [
       '#tab-productos',
@@ -79,24 +67,7 @@ final class pruebasInterfazInventarioCest {
     $I->waitForElementVisible('#tablaMateriasPrimas', 10);
     $I->waitForJS("return document.querySelectorAll('#tablaMateriasPrimas tbody tr').length > 0;", 15);
   }
-
-  public function _after(AcceptanceTester $I): void {
-    $I->executeJS("
-      let swal = document.querySelector('.swal2-container');
-      if (swal) swal.remove();
-      document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-      document.body.classList.remove('modal-open', 'swal2-shown', 'swal2-height-auto');
-      let btnLogout = document.querySelector('.btnCerrarSession');
-      if (btnLogout) btnLogout.click();
-    ");
-    $I->wait(1);
-    $I->executeJS("
-      let btnConfirm = document.querySelector('.swal2-confirm.swal2-styled');
-      if (btnConfirm) btnConfirm.click();
-    ");
-    $I->wait(1);
-    $I->resetCookie('JLACRUZ');
-    $I->resetCookie('TEMP');
-    $I->executeJS("window.sessionStorage.clear(); window.localStorage.clear();");
+  public function cierroLaSesion(AcceptanceTester $I): void {
+    $I->cierroSesion();
   }
 }

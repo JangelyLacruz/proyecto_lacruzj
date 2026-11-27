@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 09-11-2026 a las 16:44:51
+-- Tiempo de generación: 27-11-2026 a las 00:26:24
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `proyecto_lacruz_seguridad_pruebas`
+-- Base de datos: `proyecto_lacruz_seguridad`
 --
 
 DELIMITER $$
@@ -713,31 +713,19 @@ INSERT INTO `acciones_resagadas_usuarios` (`id_accion_resagada_usuario`, `id_mod
 (1390, 4, 'V12345678', 'borrarDataModuloSS', 1),
 (1392, 4, 'V12345678', 'actDT', 1),
 (1423, 4, 'V30485684', 'actDT', 1),
-(1461, 4, 'V15265756', 'borrarDataModuloSS', 1),
 (1474, 19, 'V12345678', 'borrarDataModuloSS', 1),
-(1475, 19, 'V15265756', 'borrarDataModuloSS', 1),
 (1476, 19, 'V15265757', 'borrarDataModuloSS', 1),
 (1478, 19, 'V31317406', 'borrarDataModuloSS', 1),
 (1479, 19, 'V12345678', 'actDT', 1),
 (1480, 19, 'V15265757', 'actDT', 1),
 (1481, 19, 'V30485684', 'actDT', 1),
 (1482, 19, 'V31317406', 'actDT', 1),
-(1509, 253, 'V11429340', 'borrarDataModuloSS', 1),
-(1510, 253, 'V12345678', 'borrarDataModuloSS', 1),
-(1511, 253, 'V15265756', 'borrarDataModuloSS', 1),
-(1512, 253, 'V15265757', 'borrarDataModuloSS', 1),
-(1513, 253, 'V30485684', 'borrarDataModuloSS', 1),
-(1514, 253, 'V31317406', 'borrarDataModuloSS', 1),
-(1515, 253, 'V12345678', 'actDT', 1),
-(1516, 253, 'V15265757', 'actDT', 1),
-(1517, 253, 'V31317406', 'actDT', 1),
-(1518, 9, 'V11429340', 'borrarDataModuloSS', 1),
-(1519, 9, 'V12345678', 'borrarDataModuloSS', 1),
-(1520, 9, 'V15265756', 'borrarDataModuloSS', 1),
-(1522, 9, 'V72600792', 'borrarDataModuloSS', 1),
-(1523, 9, 'V11429340', 'actDT', 1),
-(1524, 9, 'V15265756', 'actDT', 1),
-(1526, 9, 'V72600792', 'actDT', 1);
+(1509, 9, 'V11429340', 'borrarDataModuloSS', 1),
+(1510, 9, 'V12345678', 'borrarDataModuloSS', 1),
+(1511, 9, 'V15265756', 'borrarDataModuloSS', 1),
+(1513, 9, 'V11429340', 'actDT', 1),
+(1514, 9, 'V15265756', 'actDT', 1),
+(1515, 9, 'V30485684', 'actDT', 1);
 
 -- --------------------------------------------------------
 
@@ -1402,125 +1390,24 @@ INSERT INTO `bitacora` (`id_bitacora`, `cedula_usuario`, `id_modulo`, `resultado
 (3298, 'V30485684', 309, 'Éxito', 'procesarPresupuesto', '181.208.178.16', '{\"status\":{\"Modificado\":1},\"productos\":{\"Registrado\":1}}', '2026-11-06 16:11:22', 1),
 (3299, 'V30485684', 309, 'Éxito', 'anular', '181.208.178.16', '{\"status\":{\"Modificado\":2}}', '2026-11-06 16:11:30', 1),
 (3300, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.17', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-07 14:04:17\"}}', '2026-11-07 13:59:17', 1),
-(3302, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.28', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 13:23:29\"}}', '2026-11-08 13:18:30', 1),
-(3304, 'V30485684', 28, 'Éxito', 'registrar', '154.40.142.28', '{\"id_permiso\":{\"Registrado\":680},\"nombre_permiso\":{\"Registrado\":\"QA_PERMISO_D1D42B\"},\"status\":{\"Registrado\":1}}', '2026-11-08 13:18:35', 1),
-(3305, 'V30485684', 28, 'Éxito', 'Actualizar con id 680', '154.40.142.28', '{\"nombre_permiso\":{\"Modificado\":\"QA_PERMISO_D1D42B_MOD\"}}', '2026-11-08 13:19:00', 1),
-(3306, 'V30485684', 28, 'Éxito', 'Eliminar con id 680', '154.40.142.28', NULL, '2026-11-08 13:19:12', 1),
-(3307, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.28', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 13:25:50\"}}', '2026-11-08 13:20:50', 1),
-(3309, 'V30485684', 28, 'Éxito', 'registrar', '154.40.142.28', '{\"id_permiso\":{\"Registrado\":681},\"nombre_permiso\":{\"Registrado\":\"QA_PERMISO_2C2EE9\"},\"status\":{\"Registrado\":1}}', '2026-11-08 13:20:57', 1),
-(3310, 'V30485684', 28, 'Éxito', 'Actualizar con id 681', '154.40.142.28', '{\"nombre_permiso\":{\"Modificado\":\"QA_PERMISO_2C2EE9_MOD\"}}', '2026-11-08 13:21:09', 1),
-(3311, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.28', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 13:33:14\"}}', '2026-11-08 13:28:14', 1),
-(3313, 'V30485684', 28, 'Éxito', 'registrar', '154.40.142.28', '{\"id_permiso\":{\"Registrado\":682},\"nombre_permiso\":{\"Registrado\":\"QA_PERMISO_395F4E\"},\"status\":{\"Registrado\":1}}', '2026-11-08 13:28:20', 1),
-(3314, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.28', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 13:46:32\"}}', '2026-11-08 13:41:33', 1),
-(3316, 'V30485684', 28, 'Éxito', 'registrar', '154.40.142.28', '{\"id_permiso\":{\"Registrado\":683},\"nombre_permiso\":{\"Registrado\":\"QA_PERMISO_238E44\"},\"status\":{\"Registrado\":1}}', '2026-11-08 13:41:42', 1),
-(3317, 'V30485684', 28, 'Éxito', 'Actualizar con id 683', '154.40.142.28', '{\"nombre_permiso\":{\"Modificado\":\"QA_PERMISO_238E44_MOD\"}}', '2026-11-08 13:41:50', 1),
-(3318, 'V30485684', 28, 'Éxito', 'Eliminar con id 683', '154.40.142.28', NULL, '2026-11-08 13:41:55', 1),
-(3319, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.20', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 14:57:12\"}}', '2026-11-08 14:52:13', 1),
-(3321, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.20', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:02:05\"}}', '2026-11-08 14:57:06', 1),
-(3323, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.20', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:03:10\"}}', '2026-11-08 14:58:10', 1),
-(3325, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:10:49\"}}', '2026-11-08 15:05:50', 1),
-(3327, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:12:09\"}}', '2026-11-08 15:07:09', 1),
-(3329, 'V30485684', 18, 'Éxito', 'registrar', '154.40.142.23', '{\"id_cambio_iva\":{\"Modificado\":259},\"monto_cambio_iva\":{\"Modificado\":\"25.00\"},\"fecha_cambio_iva\":{\"Modificado\":\"2026-11-08 15:07:13\"}}', '2026-11-08 15:07:13', 1),
-(3330, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:17:39\"}}', '2026-11-08 15:12:39', 1),
-(3332, 'V30485684', 18, 'Éxito', 'registrar', '154.40.142.23', '{\"id_cambio_iva\":{\"Modificado\":260},\"monto_cambio_iva\":{\"Modificado\":\"30.00\"},\"fecha_cambio_iva\":{\"Modificado\":\"2026-11-08 15:12:47\"}}', '2026-11-08 15:12:47', 1),
-(3333, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:21:06\"}}', '2026-11-08 15:16:07', 1),
-(3335, 'V30485684', 18, 'Éxito', 'registrar', '154.40.142.23', '{\"id_cambio_iva\":{\"Modificado\":261},\"monto_cambio_iva\":{\"Modificado\":\"21.97\"},\"fecha_cambio_iva\":{\"Modificado\":\"2026-11-08 15:16:10\"}}', '2026-11-08 15:16:10', 1),
-(3336, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:25:11\"}}', '2026-11-08 15:20:11', 1),
-(3338, 'V30485684', 18, 'Éxito', 'registrar', '154.40.142.23', '{\"id_cambio_iva\":{\"Modificado\":262},\"monto_cambio_iva\":{\"Modificado\":\"18.41\"},\"fecha_cambio_iva\":{\"Modificado\":\"2026-11-08 15:20:16\"}}', '2026-11-08 15:20:16', 1),
-(3339, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:29:54\"}}', '2026-11-08 15:24:54', 1),
-(3341, 'V30485684', 18, 'Éxito', 'registrar', '154.40.142.23', '{\"id_cambio_iva\":{\"Modificado\":263},\"monto_cambio_iva\":{\"Modificado\":\"15.42\"},\"fecha_cambio_iva\":{\"Modificado\":\"2026-11-08 15:24:58\"}}', '2026-11-08 15:24:58', 1),
-(3342, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:32:29\"}}', '2026-11-08 15:27:29', 1),
-(3344, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"53.00\"}}', '2026-11-08 15:27:36', 1),
-(3345, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:41:24\"}}', '2026-11-08 15:36:25', 1),
-(3347, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"61.36\"}}', '2026-11-08 15:36:31', 1),
-(3348, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:43:54\"}}', '2026-11-08 15:38:54', 1),
-(3350, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"83.00\"}}', '2026-11-08 15:38:58', 1),
-(3351, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:45:06\"}}', '2026-11-08 15:40:06', 1),
-(3353, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"68.00\"}}', '2026-11-08 15:40:19', 1),
-(3354, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:48:11\"}}', '2026-11-08 15:43:12', 1),
-(3356, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"98.00\"}}', '2026-11-08 15:43:19', 1),
-(3357, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:49:21\"}}', '2026-11-08 15:44:21', 1),
-(3359, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"69.00\"}}', '2026-11-08 15:44:26', 1),
-(3360, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:51:21\"}}', '2026-11-08 15:46:21', 1),
-(3362, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"51.00\"}}', '2026-11-08 15:46:26', 1),
-(3363, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 15:52:34\"}}', '2026-11-08 15:47:35', 1),
-(3365, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"75.00\"}}', '2026-11-08 15:47:41', 1),
-(3366, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.23', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:00:53\"}}', '2026-11-08 15:55:54', 1),
-(3368, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.23', '{\"valor_moneda\":{\"Modificado\":\"56.00\"}}', '2026-11-08 15:56:02', 1),
-(3369, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:09:57\"}}', '2026-11-08 16:04:57', 1),
-(3371, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.24', '{\"valor_moneda\":{\"Modificado\":\"95.00\"}}', '2026-11-08 16:05:05', 1),
-(3372, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:12:09\"}}', '2026-11-08 16:07:11', 1),
-(3374, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.24', '{\"valor_moneda\":{\"Modificado\":\"81.00\"}}', '2026-11-08 16:07:19', 1),
-(3375, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:15:04\"}}', '2026-11-08 16:10:04', 1),
-(3377, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:16:24\"}}', '2026-11-08 16:11:24', 1),
-(3379, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:17:09\"}}', '2026-11-08 16:12:10', 1),
-(3381, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00001-76\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 16:12:19\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"155.00\"}}]}', '2026-11-08 16:12:19', 1),
-(3382, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:20:38\"}}', '2026-11-08 16:15:38', 1),
-(3384, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00002-72\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 16:15:43\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"15.00\"}}]}', '2026-11-08 16:15:44', 1),
-(3385, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:24:10\"}}', '2026-11-08 16:19:11', 1),
-(3387, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:25:16\"}}', '2026-11-08 16:20:17', 1),
-(3389, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:26:14\"}}', '2026-11-08 16:21:14', 1),
-(3391, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00003-54\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 16:21:20\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"27.00\"}}]}', '2026-11-08 16:21:20', 1),
-(3392, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:30:04\"}}', '2026-11-08 16:25:04', 1),
-(3394, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:31:58\"}}', '2026-11-08 16:26:58', 1),
-(3396, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00004-76\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 16:27:03\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"42.00\"}}]}', '2026-11-08 16:27:03', 1),
-(3397, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:35:29\"}}', '2026-11-08 16:30:29', 1),
-(3399, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00005-77\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 16:30:47\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"877.00\"}}]}', '2026-11-08 16:30:47', 1),
-(3400, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 16:38:34\"}}', '2026-11-08 16:33:34', 1),
-(3402, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00006-81\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 16:33:40\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"41.00\"}}]}', '2026-11-08 16:33:41', 1),
-(3403, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:02:05\"}}', '2026-11-08 18:57:05', 1),
-(3405, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00007-71\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 18:57:12\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"27.00\"}}]}', '2026-11-08 18:57:12', 1),
-(3406, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:05:35\"}}', '2026-11-08 19:00:35', 1),
-(3408, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.24', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00008-74\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 19:00:40\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"43.00\"}}]}', '2026-11-08 19:00:40', 1),
-(3409, 'V30485684', 246, 'Éxito', 'Actualizar', '154.40.142.24', '{\"detalles\":[{\"cantidad_producida\":{\"Modificado\":\"90.00\"}}]}', '2026-11-08 19:00:51', 1),
-(3410, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:13:49\"}}', '2026-11-08 19:08:49', 1),
-(3412, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:16:42\"}}', '2026-11-08 19:11:42', 1),
-(3414, 'V30485684', 260, 'Éxito', 'Actualizar con id 5', '154.40.142.29', '{\"fecha_ejecucion\":{\"Modificado\":\"0000-00-00 00:00:00\"}}', '2026-11-08 19:11:54', 1),
-(3415, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:17:31\"}}', '2026-11-08 19:12:31', 1),
-(3417, 'V30485684', 253, 'Éxito', 'Registrar Anomalia de Producto', '154.40.142.29', '{\"id_movimiento_anomalo_producto\":{\"Registrado\":57},\"nombre_presentacion\":{\"Registrado\":\"LITRO\"},\"cantidad_movimiento\":{\"Registrado\":5},\"tipo_movimiento\":{\"Registrado\":1},\"motivo_movimiento\":{\"Registrado\":\"Prueba automatizada Codeception de reposición anóm\"},\"fecha_movimiento\":{\"Registrado\":\"2026-11-08 19:12:40\"},\"nombre_producto\":{\"Registrado\":\"CERA J.LACRUZ 1LT\"}}', '2026-11-08 19:12:41', 1),
-(3418, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:19:28\"}}', '2026-11-08 19:14:29', 1),
-(3420, 'V30485684', 253, 'Éxito', 'Registrar Anomalia de Producto', '154.40.142.29', '{\"id_movimiento_anomalo_producto\":{\"Registrado\":58},\"nombre_presentacion\":{\"Registrado\":\"LITRO\"},\"cantidad_movimiento\":{\"Registrado\":5},\"tipo_movimiento\":{\"Registrado\":1},\"motivo_movimiento\":{\"Registrado\":\"Prueba automatizada Codeception de reposición anóm\"},\"fecha_movimiento\":{\"Registrado\":\"2026-11-08 19:14:46\"},\"nombre_producto\":{\"Registrado\":\"CERA J.LACRUZ 1LT\"}}', '2026-11-08 19:14:47', 1),
-(3421, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:24:16\"}}', '2026-11-08 19:19:17', 1),
-(3423, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:24:29\"}}', '2026-11-08 19:19:29', 1),
-(3425, 'V30485684', 18, 'Éxito', 'registrar', '154.40.142.29', '{\"id_cambio_iva\":{\"Modificado\":264},\"monto_cambio_iva\":{\"Modificado\":\"26.80\"},\"fecha_cambio_iva\":{\"Modificado\":\"2026-11-08 19:19:34\"}}', '2026-11-08 19:19:34', 1),
-(3426, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:24:42\"}}', '2026-11-08 19:19:42', 1),
-(3428, 'V30485684', 23, 'Éxito', 'actualizar', '154.40.142.29', '{\"valor_moneda\":{\"Modificado\":\"74.00\"}}', '2026-11-08 19:19:47', 1),
-(3429, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:24:53\"}}', '2026-11-08 19:19:53', 1),
-(3431, 'V30485684', 253, 'Éxito', 'Registrar Anomalia de Producto', '154.40.142.29', '{\"id_movimiento_anomalo_producto\":{\"Registrado\":59},\"nombre_presentacion\":{\"Registrado\":\"LITRO\"},\"cantidad_movimiento\":{\"Registrado\":5},\"tipo_movimiento\":{\"Registrado\":1},\"motivo_movimiento\":{\"Registrado\":\"Prueba automatizada Codeception de reposición anóm\"},\"fecha_movimiento\":{\"Registrado\":\"2026-11-08 19:20:02\"},\"nombre_producto\":{\"Registrado\":\"CERA J.LACRUZ 1LT\"}}', '2026-11-08 19:20:02', 1),
-(3432, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:25:08\"}}', '2026-11-08 19:20:08', 1),
-(3434, 'V30485684', 260, 'Éxito', 'Actualizar con id 4', '154.40.142.29', '{\"fecha_ejecucion\":{\"Modificado\":\"0000-00-00 00:00:00\"}}', '2026-11-08 19:20:16', 1),
-(3435, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:25:25\"}}', '2026-11-08 19:20:25', 1),
-(3437, 'V30485684', 28, 'Éxito', 'registrar', '154.40.142.29', '{\"id_permiso\":{\"Registrado\":684},\"nombre_permiso\":{\"Registrado\":\"QA_PERMISO_A80B85\"},\"status\":{\"Registrado\":1}}', '2026-11-08 19:20:29', 1),
-(3438, 'V30485684', 28, 'Éxito', 'Actualizar con id 684', '154.40.142.29', '{\"nombre_permiso\":{\"Modificado\":\"QA_PERMISO_A80B85_MOD\"}}', '2026-11-08 19:20:32', 1),
-(3439, 'V30485684', 28, 'Éxito', 'Eliminar con id 684', '154.40.142.29', NULL, '2026-11-08 19:20:36', 1),
-(3440, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:25:43\"}}', '2026-11-08 19:20:44', 1),
-(3442, 'V30485684', 246, 'Éxito', 'Registrar', '154.40.142.29', '{\"id_produccion\":{\"Registrado\":\"PROD-26311-00009-05\"},\"fecha_produccion\":{\"Registrado\":\"2026-11-08 19:20:48\"},\"status\":{\"Registrado\":1},\"detalles\":[{\"id_producto\":{\"Registrado\":\"PROD-26260-00001-35\"},\"cantidad_producida\":{\"Registrado\":\"22.00\"}}]}', '2026-11-08 19:20:48', 1),
-(3443, 'V30485684', 246, 'Éxito', 'Actualizar', '154.40.142.29', '{\"detalles\":[{\"cantidad_producida\":{\"Modificado\":\"78.00\"}}]}', '2026-11-08 19:20:58', 1),
-(3444, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 19:26:04\"}}', '2026-11-08 19:21:04', 1),
-(3446, 'V30485684', 9, 'Éxito', 'registrar usuario con la cédula/rif: V72600792', '154.40.142.29', '{\"cedula_usuario\":{\"Registrado\":\"V72600792\"},\"nombre_usuario\":{\"Registrado\":\"PRUEBA\"},\"apellido_usuario\":{\"Registrado\":\"AUTOMATIZADA\"},\"correo_usuario\":{\"Registrado\":\"qa-604142@example.com\"},\"telefono_usuario\":{\"Registrado\":\"04245551607\"},\"id_rol\":{\"Registrado\":1},\"usuario_usuario\":{\"Registrado\":\"qa60414212\"},\"contrasena_usuario\":{\"Registrado\":\"$2y$10$U61x.siKLpw8LvBzs.HMpOU56wpXb.60sPfdgL.6Mchf5uQ5Z\\/D0a\"},\"foto_usuario\":{\"Registrado\":\"usuarios_2026_11_08_19_21_17_76.png\"},\"direccion_usuario\":{\"Registrado\":\"Direccion de prueba automatizada\"}}', '2026-11-08 19:21:20', 1),
-(3447, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:12:37\"}}', '2026-11-08 20:07:38', 1),
-(3449, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:19:03\"}}', '2026-11-08 20:14:03', 1),
-(3451, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:19:14\"}}', '2026-11-08 20:14:14', 1),
-(3453, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:19:39\"}}', '2026-11-08 20:14:39', 1),
-(3455, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:19:47\"}}', '2026-11-08 20:14:47', 1),
-(3457, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:19:54\"}}', '2026-11-08 20:14:54', 1),
-(3459, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:20:07\"}}', '2026-11-08 20:15:07', 1),
-(3461, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:28:18\"}}', '2026-11-08 20:23:19', 1),
-(3463, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:28:32\"}}', '2026-11-08 20:23:33', 1),
-(3465, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:29:47\"}}', '2026-11-08 20:24:47', 1),
-(3467, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:30:33\"}}', '2026-11-08 20:25:34', 1),
-(3469, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:38:14\"}}', '2026-11-08 20:33:14', 1),
-(3471, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:38:26\"}}', '2026-11-08 20:33:26', 1),
-(3473, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:38:40\"}}', '2026-11-08 20:33:41', 1),
-(3475, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:38:50\"}}', '2026-11-08 20:33:50', 1),
-(3477, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:39:02\"}}', '2026-11-08 20:34:02', 1),
-(3479, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:39:20\"}}', '2026-11-08 20:34:20', 1),
-(3481, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:40:11\"}}', '2026-11-08 20:35:11', 1),
-(3483, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:40:24\"}}', '2026-11-08 20:35:24', 1),
-(3485, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:40:38\"}}', '2026-11-08 20:35:38', 1),
-(3487, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:40:48\"}}', '2026-11-08 20:35:48', 1),
-(3489, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:40:56\"}}', '2026-11-08 20:35:56', 1),
-(3491, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '154.40.142.24', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 20:41:11\"}}', '2026-11-08 20:36:11', 1);
+(3302, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '38.74.250.99', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-08 13:37:31\"}}', '2026-11-08 13:32:31', 1),
+(3304, 'V11429340', 9, 'Éxito', 'Iniciar sesión', '38.172.138.66', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-11 16:24:57\"}}', '2026-11-11 16:19:58', 1),
+(3309, 'V15265756', 9, 'Éxito', 'Iniciar sesión', '190.97.229.47', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-12 18:18:47\"}}', '2026-11-12 18:13:47', 1),
+(3310, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '156.236.222.241', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-12 21:41:17\"}}', '2026-11-12 21:36:17', 1),
+(3313, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '156.236.222.241', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-12 23:10:43\"}}', '2026-11-12 23:05:43', 1),
+(3315, 'V30485684', 9, 'Éxito', 'Actualizar foto del usuario con la cedula/rif: V30485684', '156.236.222.230', '{\"foto_usuario\":{\"name\":{\"Registrado\":\"images (1).jfif\"},\"full_path\":{\"Registrado\":\"images (1).jfif\"},\"type\":{\"Registrado\":\"image\\/jpeg\"},\"tmp_name\":{\"Registrado\":\"\\/tmp\\/phphtMBye\"},\"error\":{\"Registrado\":0},\"size\":{\"Registrado\":46475}},\"fofo_usuario\":{\"Eliminado\":\"\"}}', '2026-11-12 23:10:24', 1),
+(3316, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '156.236.222.241', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-12 23:30:37\"}}', '2026-11-12 23:25:37', 1),
+(3318, 'V15265756', 9, 'Éxito', 'Iniciar sesión', '38.159.48.9', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-13 17:04:13\"}}', '2026-11-13 16:59:13', 1),
+(3322, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '38.159.48.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-14 12:08:35\"}}', '2026-11-14 12:03:35', 1),
+(3324, 'V30485684', 9, 'Éxito', 'Actualizar foto del usuario con la cedula/rif: V30485684', '38.159.48.29', '{\"foto_usuario\":{\"name\":{\"Registrado\":\"Imagen de WhatsApp 2025-09-18 a las 10.52.56_6cf5b4d7.jpg\"},\"full_path\":{\"Registrado\":\"Imagen de WhatsApp 2025-09-18 a las 10.52.56_6cf5b4d7.jpg\"},\"type\":{\"Registrado\":\"image\\/jpeg\"},\"tmp_name\":{\"Registrado\":\"C:\\\\xampp\\\\tmp\\\\php83EB.tmp\"},\"error\":{\"Registrado\":0},\"size\":{\"Registrado\":118154}},\"fofo_usuario\":{\"Eliminado\":\"usuarios_2026-11-12_23_10_24.jpg?v=2026-11-12_23_10_24\"}}', '2026-11-14 12:04:09', 1),
+(3326, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '77.111.246.9', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-15 17:55:03\"}}', '2026-11-15 17:50:03', 1),
+(3329, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '77.111.246.27', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-16 12:53:12\"}}', '2026-11-16 12:48:12', 1),
+(3331, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '77.111.246.27', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-16 13:01:24\"}}', '2026-11-16 12:56:24', 1),
+(3335, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '77.111.246.27', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-17 00:40:52\"}}', '2026-11-17 00:35:52', 1),
+(3339, 'V30485684', 248, 'Éxito', 'Imprimir pedido (FACT-26227-00001-55)', '77.111.246.28', NULL, '2026-11-21 22:28:38', 1),
+(3340, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '190.97.232.25', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-24 16:32:09\"}}', '2026-11-24 16:27:09', 1),
+(3342, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '77.111.246.25', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-26 16:22:47\"}}', '2026-11-26 16:17:47', 1),
+(3344, 'V30485684', 9, 'Éxito', 'Iniciar sesión', '38.159.48.29', '{\"ultimo_acceso_usuario\":{\"Modificado\":\"2026-11-26 18:57:18\"},\"intentos_inicio_sesion_fallidos_usuario\":{\"Modificado\":0}}', '2026-11-26 18:52:18', 1);
 
 -- --------------------------------------------------------
 
@@ -1718,12 +1605,7 @@ INSERT INTO `permisos` (`id_permiso`, `nombre_permiso`, `status`) VALUES
 (676, 'ver detalles de los clientes', 1),
 (677, 'ver detalles de los repartidores', 1),
 (678, 'prueba de permiso', 0),
-(679, 'imprimir', 1),
-(680, 'QA_PERMISO_D1D42B_MOD', 0),
-(681, 'QA_PERMISO_2C2EE9_MOD', 1),
-(682, 'QA_PERMISO_395F4E', 1),
-(683, 'QA_PERMISO_238E44_MOD', 0),
-(684, 'QA_PERMISO_A80B85_MOD', 0);
+(679, 'imprimir', 1);
 
 -- --------------------------------------------------------
 
@@ -1849,13 +1731,7 @@ INSERT INTO `preguntas_seguridad_usuarios` (`id_pregunta_usuario`, `id_pregunta`
 ('PRUS-26260-00003-44', 'PREG-26210-00012-08', 'V12345678', '$2y$10$HT2pd31UZjcYeRRWtP7ek.HhhOLnlPj51WZLdo8hUxfW9ezQDfE.K', 1),
 ('PRUS-26260-00004-65', 'PREG-26210-00013-26', 'V12345678', '$2y$10$g3Z1KTtaJR6FQC8gPgpsGur81eLmfhpWaro4/hqFdq/U4Xb6ssoBO', 1),
 ('PRUS-26260-00005-95', 'PREG-26210-00010-46', 'V12345678', '$2y$10$R1htsqmzWOO/KKAtrzxrjOtC.GHNj7TvYxP7mNhSGK6GRf7kWpCmy', 1),
-('PRUS-26260-00006-90', 'PREG-26210-00009-75', 'V12345678', '$2y$10$ta/gY4EEJDXcBKSChkVp4e8KOAwLA/yTKOAL4MHERYxFjhGzx.bgq', 1),
-('PRUS-26311-00001-17', 'PREG-26210-00001-26', 'V72600792', '$2y$10$jlFZs0uOS6yUSkE4/oYR0O7UnKVk4LhR5UhSb5SoGhsGKBO9lyUnO', 1),
-('PRUS-26311-00002-10', 'PREG-26210-00002-21', 'V72600792', '$2y$10$gulPGpUww4wjFBHgv6CdROAaYDiKGnI.KC8ZkW5U5.SpljTDeKG/O', 1),
-('PRUS-26311-00003-46', 'PREG-26210-00003-77', 'V72600792', '$2y$10$K1il20Qyrmh9Hkg3vDjBb.1WQO.16EgPUrPjAhDbFObDdLfiYSDdC', 1),
-('PRUS-26311-00004-55', 'PREG-26210-00004-61', 'V72600792', '$2y$10$JuvIxti23KimllIXPdjzT.33.DtEzMFMm0CzENycS3hEvD7zYtmju', 1),
-('PRUS-26311-00005-25', 'PREG-26210-00005-63', 'V72600792', '$2y$10$rTTc7SB14LF2O53yakafcutoCCmMPTu/IDfQsgrPrjgMoOi8mV71C', 1),
-('PRUS-26311-00006-43', 'PREG-26210-00006-60', 'V72600792', '$2y$10$3fgMIj3iMSRzc3Ew.Eqs9.czyUyzA6cc4EzPLBuUwBbBmFif3NggS', 1);
+('PRUS-26260-00006-90', 'PREG-26210-00009-75', 'V12345678', '$2y$10$ta/gY4EEJDXcBKSChkVp4e8KOAwLA/yTKOAL4MHERYxFjhGzx.bgq', 1);
 
 -- --------------------------------------------------------
 
@@ -1972,17 +1848,16 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`cedula_usuario`, `id_rol`, `nombre_usuario`, `apellido_usuario`, `usuario_usuario`, `contrasena_usuario`, `telefono_usuario`, `correo_usuario`, `foto_usuario`, `direccion_usuario`, `ultimo_acceso_usuario`, `intentos_inicio_sesion_fallidos_usuario`, `status`) VALUES
-('V11429340', 1, 'Jorge', 'Quintero', 'quinterojor72', '$2y$12$acNufX1S.WP6jv9VWVHVZeD4ewXs/ilbBdfoKOh5SHf71lNTel.me', '04141590801', 'quinterojor72@gmail.com', 'usuarios_2026_08_30_21_27_21_39.jpg', 'Cabudare', '2026-11-05 17:09:34', 0, 1),
+('V11429340', 1, 'Jorge', 'Quintero', 'quinterojor72', '$2y$12$acNufX1S.WP6jv9VWVHVZeD4ewXs/ilbBdfoKOh5SHf71lNTel.me', '04141590801', 'quinterojor72@gmail.com', 'usuarios_2026_08_30_21_27_21_39.jpg', 'Cabudare', '2026-11-11 16:24:57', 0, 1),
 ('V12345678', 3, 'Nose', 'Quiensabe', 'Ander12345', '$2y$10$yD3QBVpFS1KAZHMI/OkcmeKSgpXZzHCoH7sAUwwOlnPVDc8kf9.Q6', '04160000000', 'anderson@gmail.com', '', 'SANARE', '2026-09-18 10:42:20', 0, 1),
-('V15265756', 1, 'Jangely', 'Lacruz', 'jangely23', '$2y$10$aIuVo59BETuuJt.0yPHkzeO2vwKAyBEZVM2ZOEuH8j2snfrTA6eIG', '04267503595', 'jangelylacruz1@gmail.com', 'usuarios_2026_08_29_15_24_46_57.jpg', 'Barrio Jose Gregorio Hernandez', '2026-11-03 20:12:36', 0, 1),
+('V15265756', 1, 'Jangely', 'Lacruz', 'jangely23', '$2y$10$aIuVo59BETuuJt.0yPHkzeO2vwKAyBEZVM2ZOEuH8j2snfrTA6eIG', '04267503595', 'jangelylacruz1@gmail.com', 'usuarios_2026_08_29_15_24_46_57.jpg', 'Barrio Jose Gregorio Hernandez', '2026-11-13 17:04:13', 0, 1),
 ('V15265757', 3, 'Jangely', 'Lacruz', 'jangely25', '$2y$10$Etf1BEQCvlkxfAk0PrRxGeHxSJtHFghi8hF8VcMaOJMEVLtP7o2zC', '04267503595', 'jangelylacruz@gmail.com', '', 'Jose Gregorio Hernandez', '2026-09-12 10:28:03', 0, 1),
 ('V29910249', 3, 'Yeison', 'Carreño', 'Yeisonyjcd24', '$2y$10$k1rSGhazChgs3oYEVO8yh.W7pMhG/wYlqomikoGLNXuj5JCHD4a6C', '04145641142', 'yeisoncarre.o01@gmail.com', '', 'carorita arriba', '2026-09-04 09:43:49', 0, 1),
 ('V30485631', 3, 'Ander', 'Mendoza', 'Ander1234', '$2y$10$q1kepCAa6lqPBN76ncHveuNSFzsU8azGLPCUADq2h13tB2hUahpMG', '04160484640', 'andersonfreitez63@gmail.com', 'usuarios_2026-08-16_19_49_47.jpg?v=2026-08-16_19_49_47', 'El Molino', '2026-08-16 17:55:27', 0, 0),
 ('V30485681', 1, 'Anderson', 'Freitez', 'Ander1236', '$2y$10$6ljN.VrGlB6mn4wLkHfDaOXke8z9135c.OYp5R.mHKk/y0bWnjNde', '04169484643', 'andersonfreitez66@gmail.com', 'usuarios_2026_08_10_16_58_55_14.jpg', 'BARQUISIMETO', '2026-08-11 04:58:55', 0, 0),
-('V30485684', 1, 'Anderson', 'Freitez', 'Ander123', '$2y$10$GclIuFtWodZio618mmWCJuXOr0LYxmLAjyaR7s3TA8vKUZ8Jczuxm', '04169484649', 'andersonfreitez6@gmail.com', '', 'SANARE', '2026-11-08 20:41:11', 0, 1),
+('V30485684', 1, 'Anderson', 'Freitez', 'Ander123', '$2y$10$GclIuFtWodZio618mmWCJuXOr0LYxmLAjyaR7s3TA8vKUZ8Jczuxm', '04169484649', 'andersonfreitez6@gmail.com', 'usuarios_2026-11-12_23_10_24.jpg?v=2026-11-14_12_04_09', 'SANARE', '2026-11-26 18:57:18', 0, 1),
 ('V30485688', 2, 'Anderson', 'Freitez', 'Ander12399', '$2y$10$OFi7gH2tMZled2NsBfYyI.NWAYlnlg3CUuQN/mEoH3phwkhCk5jDO', '04169484640', 'andersonfreitenz6@gmail.com', 'usuarios_2026_08_16_19_51_07_2.png', 'BARQUISIMETO', '2026-08-11 04:45:15', 0, 0),
-('V31317406', 3, 'Carlos', 'Hurtado', 'calo3015', '$2y$10$RxYgWBCpbnuqHCQbxm.neu51evJf0.g9b63xrdvfC7vpv3y8HGzCi', '04160208555', 'carloshurtado30e15@gmail.com', '', 'valles de uribana', '2026-09-16 10:07:19', 0, 1),
-('V72600792', 1, 'PRUEBA', 'AUTOMATIZADA', 'qa60414212', '$2y$10$U61x.siKLpw8LvBzs.HMpOU56wpXb.60sPfdgL.6Mchf5uQ5Z/D0a', '04245551607', 'qa-604142@example.com', 'usuarios_2026_11_08_19_21_17_76.png', 'Direccion de prueba automatizada', '2026-11-08 19:21:17', 0, 1);
+('V31317406', 3, 'Carlos', 'Hurtado', 'calo3015', '$2y$10$RxYgWBCpbnuqHCQbxm.neu51evJf0.g9b63xrdvfC7vpv3y8HGzCi', '04160208555', 'carloshurtado30e15@gmail.com', '', 'valles de uribana', '2026-09-16 10:07:19', 0, 1);
 
 -- --------------------------------------------------------
 
@@ -2133,13 +2008,13 @@ ALTER TABLE `accesos`
 -- AUTO_INCREMENT de la tabla `acciones_resagadas_usuarios`
 --
 ALTER TABLE `acciones_resagadas_usuarios`
-  MODIFY `id_accion_resagada_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1527;
+  MODIFY `id_accion_resagada_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1517;
 
 --
 -- AUTO_INCREMENT de la tabla `bitacora`
 --
 ALTER TABLE `bitacora`
-  MODIFY `id_bitacora` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3493;
+  MODIFY `id_bitacora` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3346;
 
 --
 -- AUTO_INCREMENT de la tabla `iconos_notificaciones`
@@ -2163,7 +2038,7 @@ ALTER TABLE `notificaciones`
 -- AUTO_INCREMENT de la tabla `permisos`
 --
 ALTER TABLE `permisos`
-  MODIFY `id_permiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=685;
+  MODIFY `id_permiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=680;
 
 --
 -- AUTO_INCREMENT de la tabla `prompts_usuarios`

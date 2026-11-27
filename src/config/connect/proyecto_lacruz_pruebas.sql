@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 09-11-2026 a las 16:44:37
+-- Tiempo de generación: 27-11-2026 a las 00:26:05
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `proyecto_lacruz_pruebas`
+-- Base de datos: `proyecto_lacruz`
 --
 
 DELIMITER $$
@@ -290,13 +290,7 @@ INSERT INTO `cambios_iva` (`id_cambio_iva`, `monto_cambio_iva`, `fecha_cambio_iv
 (254, 78.00, '2026-06-20 22:10:21', 1),
 (256, 16.00, '2026-06-27 13:41:17', 1),
 (257, 22.00, '2026-07-02 22:10:39', 1),
-(258, 16.00, '2026-07-09 13:28:30', 1),
-(259, 25.00, '2026-11-08 15:07:13', 1),
-(260, 30.00, '2026-11-08 15:12:47', 1),
-(261, 21.97, '2026-11-08 15:16:10', 1),
-(262, 18.41, '2026-11-08 15:20:16', 1),
-(263, 15.42, '2026-11-08 15:24:58', 1),
-(264, 26.80, '2026-11-08 19:19:34', 1);
+(258, 16.00, '2026-07-09 13:28:30', 1);
 
 -- --------------------------------------------------------
 
@@ -361,19 +355,7 @@ INSERT INTO `cambios_monedas` (`id_cambio_moneda`, `id_moneda`, `valor_moneda`, 
 (144, 1, 807.39, '2026-09-05 09:55:39', 1),
 (145, 1, 849.00, '2026-09-18 10:26:23', 1),
 (146, 1, 886.23, '2026-10-24 09:51:02', 1),
-(147, 1, 888.89, '2026-10-29 11:48:50', 1),
-(148, 2, 53.00, '2026-11-08 15:27:36', 1),
-(149, 2, 61.36, '2026-11-08 15:36:30', 1),
-(150, 2, 83.00, '2026-11-08 15:38:58', 1),
-(151, 2, 68.00, '2026-11-08 15:40:18', 1),
-(152, 2, 98.00, '2026-11-08 15:43:19', 1),
-(153, 2, 69.00, '2026-11-08 15:44:26', 1),
-(154, 2, 51.00, '2026-11-08 15:46:26', 1),
-(155, 2, 75.00, '2026-11-08 15:47:40', 1),
-(156, 2, 56.00, '2026-11-08 15:56:01', 1),
-(157, 2, 95.00, '2026-11-08 16:05:04', 1),
-(158, 2, 81.00, '2026-11-08 16:07:19', 1),
-(159, 2, 74.00, '2026-11-08 19:19:46', 1);
+(147, 1, 888.89, '2026-10-29 11:48:50', 1);
 
 -- --------------------------------------------------------
 
@@ -465,8 +447,7 @@ INSERT INTO `clientes` (`rif_cedula_cliente`, `razon_social_cliente`, `telefono_
 ('V33333332', 'ANDEROSN FREITEZ', '04161234567', 'andersonfreitez12@gmail.com', 'Sanare', 0),
 ('V33333333', 'ANDEROSN FREITEZ', '04169484649', 'andersonfreitez6@gmail.com', 'BARQUISIMETO', 0),
 ('V333333333', 'ANDEROSN FREITEZG', '04161234567', 'andersonfreitez16@gmail.com', 'SANARE', 0),
-('V333333338', 'ANDEROSN FREITEj', '04161234560', 'andersonfreitez06@gmail.com', 'hhh', 0),
-('V72600792', 'PRUEBA AUTOMATIZADA', '04245551607', 'qa-604142@example.com', 'Direccion de prueba automatizada', 1);
+('V333333338', 'ANDEROSN FREITEj', '04161234560', 'andersonfreitez06@gmail.com', 'hhh', 0);
 
 -- --------------------------------------------------------
 
@@ -963,13 +944,13 @@ INSERT INTO `materias_primas` (`id_materia_prima`, `id_unidad_medida`, `nombre_m
 ('MATE-26123-00001-66', 2, 'HIPOCLORITO', 95.00, 10.00, 2.00, 1),
 ('MATE-26149-00001-45', 1, 'HIPOCLORITOm', 10.00, 8.00, 10.00, 0),
 ('MATE-26149-00002-90', 1, 'HIPOCLORITOSS', 222.00, 222.00, 111.00, 0),
-('MATE-26157-00001-95', 1, 'GENAPOL', 47.92, 5.00, 5.00, 1),
-('MATE-26260-00001-72', 1, 'SODA CAUTICA', 16.23, 5.00, 3.24, 1),
-('MATE-26260-00002-67', 2, 'FORMOL', 372.42, 50.00, 4.00, 1),
-('MATE-26260-00003-28', 2, 'SULFONICO', 94.92, 20.00, 3.50, 1),
+('MATE-26157-00001-95', 1, 'GENAPOL', 102.00, 5.00, 5.00, 1),
+('MATE-26260-00001-72', 1, 'SODA CAUTICA', 29.75, 5.00, 3.24, 1),
+('MATE-26260-00002-67', 2, 'FORMOL', 399.46, 50.00, 4.00, 1),
+('MATE-26260-00003-28', 2, 'SULFONICO', 149.00, 20.00, 3.50, 1),
 ('MATE-26260-00004-60', 1, 'COLORANTE', 79.76, 20.00, 4.00, 1),
-('MATE-26260-00005-48', 1, 'SAL', 132.46, 20.00, 1.00, 1),
-('MATE-26260-00006-14', 2, 'FRAGANCIA', 46.09, 20.00, 5.00, 1),
+('MATE-26260-00005-48', 1, 'SAL', 159.50, 20.00, 1.00, 1),
+('MATE-26260-00006-14', 2, 'FRAGANCIA', 59.61, 20.00, 5.00, 1),
 ('MATE-26260-00007-39', 1, 'GLICERINA', 140.00, 20.00, 7.00, 1),
 ('MATE-26260-00008-36', 2, 'DODIGEN', 79.86, 20.00, 8.00, 1),
 ('MATE-26260-00009-66', 2, 'NONL', 99.86, 20.00, 2.00, 1),
@@ -1157,7 +1138,7 @@ CREATE TABLE `monedas` (
 
 INSERT INTO `monedas` (`id_moneda`, `nombre_moneda`, `simbolo_moneda`, `valor_moneda`, `status`) VALUES
 (1, 'DÓLAR', '$', 888.89, 1),
-(2, 'BÓLIVAR', 'BS', 74.00, 1),
+(2, 'BÓLIVAR', 'BS', 1.00, 1),
 (3, 'EURO', '€', 600.00, 1),
 (4, 'YUAN', '¥', 1250.50, 1),
 (8, 'VALOR', 'U', 0.12, 0),
@@ -1229,15 +1210,6 @@ CREATE TABLE `movimientos_anomalos_productos` (
   `fecha_movimiento` datetime NOT NULL DEFAULT current_timestamp(),
   `status` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `movimientos_anomalos_productos`
---
-
-INSERT INTO `movimientos_anomalos_productos` (`id_movimiento_anomalo_producto`, `id_presentacion_producto`, `cantidad_movimiento`, `tipo_movimiento`, `motivo_movimiento`, `fecha_movimiento`, `status`) VALUES
-(57, 'PRPR-26299-00002-08', 5, 1, 'Prueba automatizada Codeception de reposición anóm', '2026-11-08 19:12:40', 1),
-(58, 'PRPR-26299-00002-08', 5, 1, 'Prueba automatizada Codeception de reposición anóm', '2026-11-08 19:14:46', 1),
-(59, 'PRPR-26299-00002-08', 5, 1, 'Prueba automatizada Codeception de reposición anóm', '2026-11-08 19:20:02', 1);
 
 -- --------------------------------------------------------
 
@@ -1311,6 +1283,13 @@ CREATE TABLE `ordenes_retenciones_compras` (
   `id_compra` varchar(20) NOT NULL,
   `status` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Volcado de datos para la tabla `ordenes_retenciones_compras`
+--
+
+INSERT INTO `ordenes_retenciones_compras` (`id_retencion_compra`, `id_compra`, `status`) VALUES
+('RET-00025', '25', 1);
 
 -- --------------------------------------------------------
 
@@ -1952,16 +1931,7 @@ INSERT INTO `producciones` (`id_produccion`, `fecha_produccion`, `status`) VALUE
 ('PROD-26150-00001-73', '2026-05-31 12:56:16', 1),
 ('PROD-26243-00001-65', '2026-09-01 23:40:14', 1),
 ('PROD-26260-00001-90', '2026-09-18 08:37:52', 1),
-('PROD-26260-00002-70', '2026-09-18 10:23:50', 1),
-('PROD-26311-00001-76', '2026-11-08 16:12:19', 1),
-('PROD-26311-00002-72', '2026-11-08 16:15:43', 1),
-('PROD-26311-00003-54', '2026-11-08 16:21:20', 1),
-('PROD-26311-00004-76', '2026-11-08 16:27:03', 1),
-('PROD-26311-00005-77', '2026-11-08 16:30:47', 1),
-('PROD-26311-00006-81', '2026-11-08 16:33:40', 1),
-('PROD-26311-00007-71', '2026-11-08 18:57:12', 1),
-('PROD-26311-00008-74', '2026-11-08 19:00:40', 1),
-('PROD-26311-00009-05', '2026-11-08 19:20:48', 1);
+('PROD-26260-00002-70', '2026-09-18 10:23:50', 1);
 
 -- --------------------------------------------------------
 
@@ -1993,7 +1963,7 @@ INSERT INTO `productos` (`id_producto`, `id_unidad_medida`, `id_categoria_produc
 ('PROD-26222-00004-43', 2, 1, 'CLOROf', 1.00, 1.00, 5.00, 0),
 ('PROD-26222-00005-98', 2, 2, 'CLOROm', 1.00, 1.00, 5.00, 0),
 ('PROD-26222-00006-10', 2, 1, 'CLOROs', 10.00, 1.00, 5.00, 0),
-('PROD-26260-00001-35', 2, 1, 'JABON MULTIUSO 1LT J.LACRUZ', 1.30, 1772.00, 50.00, 1),
+('PROD-26260-00001-35', 2, 1, 'JABON MULTIUSO 1LT J.LACRUZ', 1.30, 420.00, 50.00, 1),
 ('PROD-26260-00002-67', 2, 1, 'BRISOL', 1.50, 325.00, 40.00, 1),
 ('PROD-26260-00003-35', 2, 1, 'DESINFECTANTE', 1.00, 345.00, 50.00, 1),
 ('PROD-26260-00004-75', 2, 2, 'CERA MARCA CLICK', 3.70, 150.00, 30.00, 1),
@@ -2075,7 +2045,7 @@ INSERT INTO `productos` (`id_producto`, `id_unidad_medida`, `id_categoria_produc
 ('PROD-26296-00017-25', 2, 2, 'CERA GRANEL GALON 4LTS MARCA CLIC', 10.00, 5.00, 5.00, 1),
 ('PROD-26296-00018-84', 2, 2, 'SUAVIZANTE GRANEL GALON 4LTS MARCA CLIC', 13.20, 5.00, 5.00, 1),
 ('PROD-26299-00001-54', 2, 2, 'CLORO MARCA CLIC 1LT', 1.20, 12.00, 5.00, 1),
-('PROD-26299-00002-67', 2, 2, 'CERA J.LACRUZ 1LT', 3.00, 25.00, 5.00, 1),
+('PROD-26299-00002-67', 2, 2, 'CERA J.LACRUZ 1LT', 3.00, 10.00, 5.00, 1),
 ('PROD-26300-00001-23', 2, 2, 'Producto de prueba Omar', 10.00, 100.00, 5.00, 0);
 
 --
@@ -2207,16 +2177,7 @@ INSERT INTO `productos_producciones` (`id_producto_produccion`, `id_produccion`,
 (167, 'PROD-26260-00001-90', 'PROD-26260-00001-35', 10.00, 1),
 (168, 'PROD-26260-00001-90', 'PROD-26260-00002-67', 5.00, 1),
 (169, 'PROD-26260-00001-90', 'PROD-26260-00003-35', 7.00, 1),
-(170, 'PROD-26260-00002-70', 'PROD-26260-00001-35', 10.00, 1),
-(171, 'PROD-26311-00001-76', 'PROD-26260-00001-35', 155.00, 1),
-(172, 'PROD-26311-00002-72', 'PROD-26260-00001-35', 15.00, 1),
-(173, 'PROD-26311-00003-54', 'PROD-26260-00001-35', 27.00, 1),
-(174, 'PROD-26311-00004-76', 'PROD-26260-00001-35', 42.00, 1),
-(175, 'PROD-26311-00005-77', 'PROD-26260-00001-35', 877.00, 1),
-(176, 'PROD-26311-00006-81', 'PROD-26260-00001-35', 41.00, 1),
-(177, 'PROD-26311-00007-71', 'PROD-26260-00001-35', 27.00, 1),
-(179, 'PROD-26311-00008-74', 'PROD-26260-00001-35', 90.00, 1),
-(181, 'PROD-26311-00009-05', 'PROD-26260-00001-35', 78.00, 1);
+(170, 'PROD-26260-00002-70', 'PROD-26260-00001-35', 10.00, 1);
 
 -- --------------------------------------------------------
 
@@ -2474,8 +2435,8 @@ CREATE TABLE `servicios_ordenes_entregas_presupuestos` (
 INSERT INTO `servicios_ordenes_entregas_presupuestos` (`id_servicio_factura`, `id_orden_entrega_presupuesto`, `id_servicio`, `id_direccion`, `cantidad_servicio`, `fecha_ejecucion`, `es_precio_mapfre`, `precio_servicio_mapfre`, `status`) VALUES
 (2, 'OEP-26240-00001-31', 'SERV-26125-00001-08', 165, 1.00, '2026-08-23 00:00:00', 0, 0.00, 4),
 (3, 'OEP-26243-00003-50', 'SERV-26125-00001-08', 168, 1.00, '2026-09-03 00:00:00', 1, 20.00, 2),
-(4, 'OEP-26245-00001-13', 'SERV-26125-00001-08', 170, 1.00, '0000-00-00 00:00:00', 1, 10.00, 1),
-(5, 'OEP-26286-00003-91', 'SERV-26260-00001-67', 172, 12.00, '0000-00-00 00:00:00', 0, 0.00, 1);
+(4, 'OEP-26245-00001-13', 'SERV-26125-00001-08', 170, 1.00, '2026-09-17 00:00:00', 1, 10.00, 1),
+(5, 'OEP-26286-00003-91', 'SERV-26260-00001-67', 172, 12.00, '2026-10-15 00:00:00', 0, 0.00, 1);
 
 -- --------------------------------------------------------
 
@@ -2543,85 +2504,161 @@ INSERT INTO `unidades_medidas` (`id_unidad_medida`, `nombre_unidad_medida`, `sim
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `v_cambios_monedas_todos`
+-- Estructura Stand-in para la vista `v_cambios_iva_todos`
+-- (Véase abajo para la vista actual)
 --
+CREATE TABLE `v_cambios_iva_todos` (
+`id_cambio_iva` int(11)
+,`monto_cambio_iva` decimal(20,2)
+,`fecha_cambio_iva` datetime
+,`status` tinyint(1)
+);
 
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `v_cambios_monedas_todos`
+-- (Véase abajo para la vista actual)
+--
 CREATE TABLE `v_cambios_monedas_todos` (
-  `id_cambio_moneda` int(11) DEFAULT NULL,
-  `nombre_moneda` varchar(20) DEFAULT NULL,
-  `valor_moneda` decimal(20,2) DEFAULT NULL,
-  `fecha_cambio` datetime DEFAULT NULL,
-  `status` tinyint(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`id_cambio_moneda` int(11)
+,`nombre_moneda` varchar(20)
+,`valor_moneda` decimal(20,2)
+,`fecha_cambio` datetime
+,`status` tinyint(1)
+);
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `v_categorias_productos_todas`
+-- Estructura Stand-in para la vista `v_categorias_productos_todas`
+-- (Véase abajo para la vista actual)
 --
-
 CREATE TABLE `v_categorias_productos_todas` (
-  `id_categoria_producto` int(11) DEFAULT NULL,
-  `nombre_categoria_producto` varchar(50) DEFAULT NULL,
-  `necesitan_materias_primas` tinyint(1) DEFAULT NULL,
-  `status` tinyint(1) DEFAULT NULL,
-  `cantidad_productos` bigint(21) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`id_categoria_producto` int(11)
+,`nombre_categoria_producto` varchar(50)
+,`necesitan_materias_primas` tinyint(1)
+,`status` tinyint(1)
+,`cantidad_productos` bigint(21)
+);
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `v_clientes_todos`
+-- Estructura Stand-in para la vista `v_clientes_todos`
+-- (Véase abajo para la vista actual)
 --
-
 CREATE TABLE `v_clientes_todos` (
-  `rif_cedula_cliente` varchar(20) DEFAULT NULL,
-  `razon_social_cliente` varchar(100) DEFAULT NULL,
-  `telefono_cliente` varchar(11) DEFAULT NULL,
-  `correo_cliente` varchar(150) DEFAULT NULL,
-  `direccion_cliente` varchar(255) DEFAULT NULL,
-  `status` tinyint(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`rif_cedula_cliente` varchar(20)
+,`razon_social_cliente` varchar(100)
+,`telefono_cliente` varchar(11)
+,`correo_cliente` varchar(150)
+,`direccion_cliente` varchar(255)
+,`status` tinyint(1)
+);
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `v_empresas_envios_todas`
+-- Estructura Stand-in para la vista `v_empresas_envios_todas`
+-- (Véase abajo para la vista actual)
 --
-
 CREATE TABLE `v_empresas_envios_todas` (
-  `id_empresa_envios` int(11) DEFAULT NULL,
-  `nombre_empresa` varchar(50) DEFAULT NULL,
-  `status` tinyint(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`id_empresa_envios` int(11)
+,`nombre_empresa` varchar(50)
+,`status` tinyint(1)
+);
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `v_repartidores_todos`
+-- Estructura Stand-in para la vista `v_repartidores_todos`
+-- (Véase abajo para la vista actual)
 --
-
 CREATE TABLE `v_repartidores_todos` (
-  `cedula_repartidor` varchar(20) DEFAULT NULL,
-  `nombre_repartidor` varchar(50) DEFAULT NULL,
-  `apellido_repartidor` varchar(50) DEFAULT NULL,
-  `telefono_repartidor` varchar(11) DEFAULT NULL,
-  `status` tinyint(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`cedula_repartidor` varchar(20)
+,`nombre_repartidor` varchar(50)
+,`apellido_repartidor` varchar(50)
+,`telefono_repartidor` varchar(11)
+,`status` tinyint(1)
+);
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `v_unidades_medidas_todas`
+-- Estructura Stand-in para la vista `v_unidades_medidas_todas`
+-- (Véase abajo para la vista actual)
 --
-
 CREATE TABLE `v_unidades_medidas_todas` (
-  `id_unidad_medida` int(11) DEFAULT NULL,
-  `nombre_unidad_medida` varchar(50) DEFAULT NULL,
-  `simbolo_unidad_medida` varchar(3) DEFAULT NULL,
-  `equivalencia_ub` decimal(20,2) DEFAULT NULL,
-  `status` tinyint(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`id_unidad_medida` int(11)
+,`nombre_unidad_medida` varchar(50)
+,`simbolo_unidad_medida` varchar(3)
+,`equivalencia_ub` decimal(20,2)
+,`status` tinyint(1)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_cambios_iva_todos`
+--
+DROP TABLE IF EXISTS `v_cambios_iva_todos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_cambios_iva_todos`  AS SELECT `cambios_iva`.`id_cambio_iva` AS `id_cambio_iva`, `cambios_iva`.`monto_cambio_iva` AS `monto_cambio_iva`, `cambios_iva`.`fecha_cambio_iva` AS `fecha_cambio_iva`, `cambios_iva`.`status` AS `status` FROM `cambios_iva` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_cambios_monedas_todos`
+--
+DROP TABLE IF EXISTS `v_cambios_monedas_todos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_cambios_monedas_todos`  AS SELECT `cm`.`id_cambio_moneda` AS `id_cambio_moneda`, `mo`.`nombre_moneda` AS `nombre_moneda`, `cm`.`valor_moneda` AS `valor_moneda`, `cm`.`fecha_cambio` AS `fecha_cambio`, `cm`.`status` AS `status` FROM (`cambios_monedas` `cm` join `monedas` `mo` on(`cm`.`id_moneda` = `mo`.`id_moneda`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_categorias_productos_todas`
+--
+DROP TABLE IF EXISTS `v_categorias_productos_todas`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_categorias_productos_todas`  AS SELECT `c`.`id_categoria_producto` AS `id_categoria_producto`, `c`.`nombre_categoria_producto` AS `nombre_categoria_producto`, `c`.`necesitan_materias_primas` AS `necesitan_materias_primas`, `c`.`status` AS `status`, count(`p`.`id_producto`) AS `cantidad_productos` FROM (`categorias_productos` `c` left join `productos` `p` on(`c`.`id_categoria_producto` = `p`.`id_categoria_producto` and `p`.`status` = 1)) GROUP BY `c`.`id_categoria_producto` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_clientes_todos`
+--
+DROP TABLE IF EXISTS `v_clientes_todos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_clientes_todos`  AS SELECT `clientes`.`rif_cedula_cliente` AS `rif_cedula_cliente`, `clientes`.`razon_social_cliente` AS `razon_social_cliente`, `clientes`.`telefono_cliente` AS `telefono_cliente`, `clientes`.`correo_cliente` AS `correo_cliente`, `clientes`.`direccion_cliente` AS `direccion_cliente`, `clientes`.`status` AS `status` FROM `clientes` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_empresas_envios_todas`
+--
+DROP TABLE IF EXISTS `v_empresas_envios_todas`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_empresas_envios_todas`  AS SELECT `empresas_envios`.`id_empresa_envios` AS `id_empresa_envios`, `empresas_envios`.`nombre_empresa` AS `nombre_empresa`, `empresas_envios`.`status` AS `status` FROM `empresas_envios` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_repartidores_todos`
+--
+DROP TABLE IF EXISTS `v_repartidores_todos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_repartidores_todos`  AS SELECT `repartidores`.`cedula_repartidor` AS `cedula_repartidor`, `repartidores`.`nombre_repartidor` AS `nombre_repartidor`, `repartidores`.`apellido_repartidor` AS `apellido_repartidor`, `repartidores`.`telefono_repartidor` AS `telefono_repartidor`, `repartidores`.`status` AS `status` FROM `repartidores` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `v_unidades_medidas_todas`
+--
+DROP TABLE IF EXISTS `v_unidades_medidas_todas`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_unidades_medidas_todas`  AS SELECT `unidades_medidas`.`id_unidad_medida` AS `id_unidad_medida`, `unidades_medidas`.`nombre_unidad_medida` AS `nombre_unidad_medida`, `unidades_medidas`.`simbolo_unidad_medida` AS `simbolo_unidad_medida`, `unidades_medidas`.`equivalencia_ub` AS `equivalencia_ub`, `unidades_medidas`.`status` AS `status` FROM `unidades_medidas` ;
 
 --
 -- Índices para tablas volcadas
@@ -3015,13 +3052,13 @@ ALTER TABLE `bancos_detalles_pagos`
 -- AUTO_INCREMENT de la tabla `cambios_iva`
 --
 ALTER TABLE `cambios_iva`
-  MODIFY `id_cambio_iva` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=265;
+  MODIFY `id_cambio_iva` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=259;
 
 --
 -- AUTO_INCREMENT de la tabla `cambios_monedas`
 --
 ALTER TABLE `cambios_monedas`
-  MODIFY `id_cambio_moneda` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=160;
+  MODIFY `id_cambio_moneda` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=148;
 
 --
 -- AUTO_INCREMENT de la tabla `categorias_productos`
@@ -3111,7 +3148,7 @@ ALTER TABLE `movimientos_anomalos_materias_primas`
 -- AUTO_INCREMENT de la tabla `movimientos_anomalos_productos`
 --
 ALTER TABLE `movimientos_anomalos_productos`
-  MODIFY `id_movimiento_anomalo_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
+  MODIFY `id_movimiento_anomalo_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT de la tabla `precios_materias_primas`
@@ -3159,7 +3196,7 @@ ALTER TABLE `productos_ordenes_entregas_presupuestos`
 -- AUTO_INCREMENT de la tabla `productos_producciones`
 --
 ALTER TABLE `productos_producciones`
-  MODIFY `id_producto_produccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=182;
+  MODIFY `id_producto_produccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=171;
 
 --
 -- AUTO_INCREMENT de la tabla `productos_servicios`

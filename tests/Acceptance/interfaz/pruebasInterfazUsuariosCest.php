@@ -7,9 +7,9 @@ namespace Tests\Acceptance\humo;
 use Tests\Support\AcceptanceTester;
 
 final class pruebasUsuariosCest {
+  
   public function verificarElementosLandingPage(AcceptanceTester $I): void {
-    $I->amOnPage('/');
-    $I->seeInCurrentUrl('/');
+    $I->meRedireccionoA('/');
     $I->verificoLaCargaDeLaImagen('.nav-logo-img');
     $elementosInteractivos = [
       '.nav-logo[href="#inicio"]',
@@ -81,32 +81,11 @@ final class pruebasUsuariosCest {
     $I->llenoElCampo('#chatbot-input', 'Consulta de prueba');
     $I->cierroElModal('#chatbot-close-btn', '#chatbot-window');
   }
-  /**
-   * @depends verificarElementosLandingPage
-   */
+  public function inicioLaSesion(AcceptanceTester $I): void {
+    $I->inicioSesion();
+    $I->seleccionoLaOpcionDelSidebar('/usuarios');
+  }
   public function verificarBotonesYFormulariosDelModuloUsuarios(AcceptanceTester $I): void {
-    $I->amOnPage('/');
-    $I->resetCookie('JLACRUZ');
-    $I->resetCookie('TEMP');
-    $I->setCookie('TEMP', 'true');
-    $I->amOnPage('/usuarios/login');
-
-    $I->seeElement('form.formularioAjax.login');
-    $I->llenoElCampo('input[name="usuario_usuario"]', 'Ander123');
-    $I->llenoElCampo('input[name="contrasena1_usuario"]', 'David01*');
-    $I->cliqueoElCampo('form.formularioAjax.login button[type="submit"]');
-    $I->confirmoLaAlertaSweetAlert();
-    $I->waitForJS(
-      "return window.location.href.includes('/reportes') || window.location.href.includes('/dashboard');",
-      30
-    );
-    $cookieSesion = $I->grabCookie('JLACRUZ');
-    if (empty($cookieSesion)) {
-      $I->fail('Fallo crítico: No se generó la cookie de sesión JLACRUZ tras enviar el formulario.');
-    }
-
-    $I->amOnPage('/usuarios');
-    $I->seeInCurrentUrl('/usuarios');
     $sufijo = bin2hex(random_bytes(3));
     $cedula = (string) (70000000 + random_int(0, 9999999));
 
@@ -170,7 +149,8 @@ final class pruebasUsuariosCest {
     $I->canceloLaAlertaSweetAlert();
     $I->abroElModal('.modalPreguntasSeguridad button[data-bs-target=".modalDatosUsuarios"]','.modalDatosUsuarios');
   }
-  public function _afterClass(AcceptanceTester $I): void {
-    $I->resetCookie('TEMP');
+  public function cierroLaSesion(AcceptanceTester $I): void {
+    $I->cierroSesion();
   }
+  
 }
