@@ -35,6 +35,7 @@
     "resetce": "php vendor/bin/codecept build -c .",
     "esce": "npx chromedriver --port=9515",
     "tceIU": "vendor/bin/codecept run tests/Acceptance/interfaz/pruebasInterfazAccesosCest --steps --debug",
+    "tceAnderson": "vendor/bin/codecept run Acceptance -g anderson --debug",
     
     "minTrait": "php vendor/hidden/php/ofuscador.php src/modelos/traitModelo.php vendor/hidden/php/sinOf/",
     "resTrait": "move /Y vendor\\hidden\\php\\sinOf\\traitModelo.php src\\modelos\\"

@@ -34,7 +34,6 @@ final class pruebasAceptacionAccesosCest {
     $I->veoElElemento('.permiso_checkbox');
     $I->hagoUnaCapturaDePantalla('accesos/UAT026_Listar_Accesos');
   }
-  
   /**
    * UAT-027: Habilitar un permiso (Módulo de BANCOS)
    * @depends verificarListarPermisos

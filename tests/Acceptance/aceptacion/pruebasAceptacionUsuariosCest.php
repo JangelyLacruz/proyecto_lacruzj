@@ -6,6 +6,9 @@ namespace Tests\Acceptance\humo;
 
 use Tests\Support\AcceptanceTester;
 
+/** 
+ * @group anderson
+*/
 final class pruebasInterfazUsuariosCest {
   public function verificarRegistrarUnUsuario(AcceptanceTester $I): void {
     $I->amOnPage('/');

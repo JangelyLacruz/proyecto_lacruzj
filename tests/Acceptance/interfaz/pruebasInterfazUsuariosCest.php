@@ -6,8 +6,11 @@ namespace Tests\Acceptance\humo;
 
 use Tests\Support\AcceptanceTester;
 
+/** 
+ * @group anderson
+ */
 final class pruebasUsuariosCest {
-  
+
   public function verificarElementosLandingPage(AcceptanceTester $I): void {
     $I->meRedireccionoA('/');
     $I->verificoLaCargaDeLaImagen('.nav-logo-img');
@@ -76,20 +79,19 @@ final class pruebasUsuariosCest {
     $I->llenoElCampo('#buscadorCatalogoPagina', 'Cloro');
     $I->cliqueoElCampo('#btnAbrirCarritoNav');
     $I->cliqueoElCampo('#cartOffcanvas [data-bs-dismiss="offcanvas"]');
-    $I->abroElModal('#chatbot-toggle-btn','#chatbot-window');
-    $I->seeElement('#chatbot-suggestions .btnSugerenciaChatBot');
+    $I->abroElModal('#chatbot-toggle-btn', '#chatbot-window');
+    $I->veoElElemento('#chatbot-suggestions .btnSugerenciaChatBot');
     $I->llenoElCampo('#chatbot-input', 'Consulta de prueba');
     $I->cierroElModal('#chatbot-close-btn', '#chatbot-window');
   }
-  public function inicioLaSesion(AcceptanceTester $I): void {
+  public function verificarBotonesYFormulariosDelModuloUsuarios(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->seleccionoLaOpcionDelSidebar('/usuarios');
-  }
-  public function verificarBotonesYFormulariosDelModuloUsuarios(AcceptanceTester $I): void {
+
     $sufijo = bin2hex(random_bytes(3));
     $cedula = (string) (70000000 + random_int(0, 9999999));
 
-    $I->abroElModal('button[data-bs-target=".modalRegistrar"]','.modalRegistrar');
+    $I->abroElModal('button[data-bs-target=".modalRegistrar"]', '.modalRegistrar');
 
     $I->seleccionoLaOpcion('.modalRegistrar select[name="codigo_cedula_usuario"]', 'V');
     $I->llenoElCampo('.modalRegistrar input[name="cedula_usuario"]', $cedula);
@@ -99,16 +101,10 @@ final class pruebasUsuariosCest {
     $I->llenoElCampo('.modalRegistrar input[name="telefono_usuario"]', '555' . random_int(1000, 9999));
     $I->llenoElCampo('.modalRegistrar input[name="correo_usuario"]', 'qa-' . $sufijo . '@example.com');
     $I->llenoElCampo('.modalRegistrar input[name="usuario_usuario"]', 'qa' . $sufijo . '12');
-
-    $I->waitForJS(
-      "return document.querySelector('.modalRegistrar select[name=\"id_rol\"] option:nth-child(2)') !== null;",
-      30
-    );
-    $rolRegistro = $I->executeJS(
-      "return document.querySelector('.modalRegistrar select[name=\"id_rol\"] option:nth-child(2)').value;"
-    );
-    $I->assertTrue($rolRegistro !== '', 'El formulario de registro debe cargar roles seleccionables.');
-    $I->seleccionoLaOpcion('.modalRegistrar select[name="id_rol"]', $rolRegistro);
+    
+    $idRol= $I->obtengoElValueDeLaOption('.modalRegistrar select[name=\"id_rol\"]', 'value', 2);
+    $I->assertTrue($idRol !== '', 'El formulario de registro debe cargar roles seleccionables.');
+    $I->seleccionoLaOpcion('.modalRegistrar select[name="id_rol"]', $idRol);
     $I->abjuntoElArchivoAlCampoHTML('.modalRegistrar input[name="foto_usuario"]', 'src/assets/images/logo.png');
     $I->llenoElCampo('.modalRegistrar input[name="direccion_usuario"]', 'Direccion de prueba automatizada');
     $I->llenoElCampo('.modalRegistrar input[name="contrasena1_usuario"]', 'Prueba1234');
@@ -122,7 +118,7 @@ final class pruebasUsuariosCest {
       '.modalRegistrar .grupoConfirmarContrasena .btnMostrarOcultarContrasena',
       '.modalRegistrar input[name="contrasena2_usuario"]'
     );
-    $I->abroElModal('.modalRegistrar button[data-bs-target=".modalPreguntasSeguridad"]','.modalPreguntasSeguridad');
+    $I->abroElModal('.modalRegistrar button[data-bs-target=".modalPreguntasSeguridad"]', '.modalPreguntasSeguridad');
     $I->waitForJS(
       "return document.querySelectorAll('.modalPreguntasSeguridad .selectPregunta option').length > 1;",
       30
@@ -147,10 +143,8 @@ final class pruebasUsuariosCest {
     }
     $I->cliqueoElCampo('.modalPreguntasSeguridad button[type="submit"]');
     $I->canceloLaAlertaSweetAlert();
-    $I->abroElModal('.modalPreguntasSeguridad button[data-bs-target=".modalDatosUsuarios"]','.modalDatosUsuarios');
-  }
-  public function cierroLaSesion(AcceptanceTester $I): void {
+    $I->abroElModal('.modalPreguntasSeguridad button[data-bs-target=".modalDatosUsuarios"]', '.modalDatosUsuarios');
+    $I->cierroElModal('.modalDatosUsuarios .btn-close', '.modalDatosUsuarios');
     $I->cierroSesion();
   }
-  
 }

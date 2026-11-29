@@ -190,7 +190,7 @@ class Acceptance extends \Codeception\Module {
   public function seleccionoLaOpcionDelSidebar(string $ultimoTxtHref) {
     $estaActiva = $this->veoSiLaPropDelElementoEsIgualA('a[href="#multiNivelCollapse1"]', 'aria-expanded', 'true');
     if (!$estaActiva) $this->cliqueoElCampo('a[href="#multiNivelCollapse1"]');
-    $selector = '.liSidebar a[href$="/' . $ultimoTxtHref . '"]';
+    $selector = '.liSidebar a[href$="' . $ultimoTxtHref . '"]';
     if (!$this->elElementoSePuedeVer($selector)) $this->scroleoHastaElElemento($selector);
     $this->cliqueoElCampo($selector);
     $this->esperoQueCargueElJS();
@@ -207,7 +207,7 @@ class Acceptance extends \Codeception\Module {
     ", [$selector]);
   }
   public function obtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo) {
-    $I= $this->getWebDriver();
+    $I = $this->getWebDriver();
     $propiedadesDOM = [
 
       // Estado y contenido en tiempo real
@@ -289,8 +289,17 @@ class Acceptance extends \Codeception\Module {
     if (in_array($propiedadOAtributo, $propiedadesDOM)) {
       $elementos = $this->getWebDriver()->_findElements($selector);
       return !empty($elementos) ? $elementos[0]->getDomProperty($propiedadOAtributo) : null;
-    }else{
+    } else {
       return $I->grabAttributeFrom($selector, $propiedadOAtributo);
     }
+  }
+  public function obtengoElValueDeLaOption(string $selectorSelect, string $atributoDeLaOption, int $numeroOpcion = 1) {
+    $I = $this->getWebDriver();
+    $I->executeJS(
+      "return document.querySelector('" . $selectorSelect . " option:nth-child(" . $numeroOpcion . ")') !== null;"
+    );
+    return $I->executeJS(
+      "return document.querySelector('" . $selectorSelect . " option:nth-child(" . $numeroOpcion . ")')." . $atributoDeLaOption . ";"
+    );
   }
 }
