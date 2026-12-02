@@ -89,8 +89,8 @@ jobs:
         run: |
           set -e
           mysql -h 127.0.0.1 -u root -e "SET GLOBAL log_bin_trust_function_creators = 1;"
-          mysql -h 127.0.0.1 -u root proyecto_lacruz < src/config/connect/proyecto_lacruz.sql
-          mysql -h 127.0.0.1 -u root < src/config/connect/proyecto_lacruz_seguridad.sql
+          mysql -h 127.0.0.1 -u root proyecto_lacruz < src/config/connect/proyecto_lacruz_pruebas.sql
+          mysql -h 127.0.0.1 -u root < src/config/connect/proyecto_lacruz_seguridad_pruebas.sql
           mysql -h 127.0.0.1 -u root -t -e "SHOW DATABASES;"
           mysql -h 127.0.0.1 -u root proyecto_lacruz -t -e "SHOW TABLES;"
           mysql -h 127.0.0.1 -u root proyecto_lacruz_seguridad -t -e "SHOW TABLES;"
