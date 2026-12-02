@@ -423,8 +423,11 @@ $(document).on("DOMContentLoaded", async function () {
         },
       },
       botones: (info) => {
+        let disabled = parseFloat(info.fila.stock_producto) > 0 && parseFloat(info.fila.stock_producto) >= parseFloat(info.fila.cantidad_pmp) ?
+          '' :
+          'disabled';
         let boton = $(`
-          <button class="btn btn-dark rounded-pill px-2 py-2 btnAggProdSerCarrito shadow-sm">
+          <button ${disabled} class="btn btn-dark rounded-pill px-2 py-2 btnAggProdSerCarrito shadow-sm">
             <i class="fi fi-rr-shopping-cart-add me-1"></i>
             Añadir
           </button>
@@ -457,7 +460,7 @@ $(document).on("DOMContentLoaded", async function () {
           `;
         },
         stock_producto: (info) => {
-          return info.valor > 0 ?
+          return (parseFloat(info.valor) > 0 && parseFloat(info.valor) >= parseFloat(info.fila.cantidad_pmp)) ?
             '<i class="fi fi-rr-check-circle text-success fs-5 title="Disponible""></i>' :
             '<i class="fi fi-rr-cross-circle text-danger fs-5" title="No disponiblek"></i>'
         },

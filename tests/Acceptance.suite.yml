@@ -12,7 +12,7 @@ modules:
         restart: false
         clear_cookies: false
         port: 9515
-        path: ''
+        path: ""
         window_size: maximize
         capabilities:
           # pageLoadStrategy: 'none'
@@ -21,26 +21,26 @@ modules:
               # - "--headless=new" # descomentar para que ChromeDriver se ejecute sin IG
               - "--disable-gpu"
               - "--no-sandbox"
-              - '--disable-software-rasterizer'
-              - '--disable-dev-shm-usage'
-              - '--disable-extensions'
-              - '--disable-background-networking'
-              - '--disable-sync'
-              - '--mute-audio'
-              - '--log-level=3'
+              - "--disable-software-rasterizer"
+              - "--disable-dev-shm-usage"
+              - "--disable-extensions"
+              - "--disable-background-networking"
+              - "--disable-sync"
+              - "--mute-audio"
+              - "--log-level=3"
               - "--start-maximized"
               - "--window-size=1920,1080"
     - Db:
-        dsn: 'mysql:host=127.0.0.1;dbname=proyecto_lacruz;charset=utf8mb4'
-        user: 'root'
-        password: ''
-        populate: false   # Evita que Codeception borre tus tablas buscando un archivo dump.sql
-        cleanup: false    # Evita que Codeception limpie la BD automáticamente tras cada test
+        dsn: "mysql:host=127.0.0.1;dbname=proyecto_lacruz;charset=utf8mb4"
+        user: "root"
+        password: ""
+        populate: false # Evita que Codeception borre tus tablas buscando un archivo dump.sql
+        cleanup: false # Evita que Codeception limpie la BD automáticamente tras cada test
         databases:
           seguridad:
-            dsn: 'mysql:host=127.0.0.1;dbname=proyecto_lacruz_seguridad;charset=utf8mb4'
-            user: 'root'
-            password: ''
+            dsn: "mysql:host=127.0.0.1;dbname=proyecto_lacruz_seguridad;charset=utf8mb4"
+            user: "root"
+            password: ""
             populate: false
             cleanup: false
     - Asserts
@@ -58,7 +58,7 @@ env:
         WebDriver:
           url: "http://127.0.0.1:8000/proyecto-lacruz-j/"
           port: 9515
-          path: ''
+          path: ""
           window_size: 1280x800
           capabilities:
             goog:chromeOptions:
@@ -67,15 +67,15 @@ env:
                 - "--no-sandbox"
                 - "--headless=new"
         Db:
-        dsn: 'mysql:host=127.0.0.1;dbname=proyecto_lacruz;charset=utf8mb4'
-        user: 'root'
-        password: ''
+        dsn: "mysql:host=127.0.0.1;dbname=proyecto_lacruz;charset=utf8mb4"
+        user: "root"
+        password: ""
         populate: false
         cleanup: false
         databases:
           seguridad:
-            dsn: 'mysql:host=127.0.0.1;dbname=proyecto_lacruz_seguridad;charset=utf8mb4'
-            user: 'root'
-            password: ''
+            dsn: "mysql:host=127.0.0.1;dbname=proyecto_lacruz_seguridad;charset=utf8mb4"
+            user: "root"
+            password: ""
             populate: false
             cleanup: false

@@ -25,7 +25,6 @@ class productosModelo extends conexion {
     $objAcceso = new accesosModelo();
     $v = $objAcceso->validarPermisos('productos', $permiso);
     if ($v) return $v;
-
     $esquema = [
       'tipo' => 'arrayA',
       'propiedades' => [

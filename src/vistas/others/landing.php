@@ -570,7 +570,7 @@ if (!defined('DIR_IMG')) {
               </div>
             </div>
             <div class="d-flex justify-content-between align-items-center bg-light rounded p-2">
-              <div class="d-flex align-items-center bg-white rounded border border-light shadow-sm px-1">
+              <div class=" d-flex align-items-center bg-white rounded border border-light shadow-sm px-1">
                 <button class="btn btn-sm text-muted p-1 px-2 btnResItemPedido"> - </button>
                 <span class="fw-bold mx-2 cantidadItemCarrito">1</span>
                 <button class="btn btn-sm text-muted p-1 px-2 btnSumItemPedido"> + </button>

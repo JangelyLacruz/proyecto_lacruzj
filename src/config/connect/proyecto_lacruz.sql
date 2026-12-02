@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 27-11-2026 a las 00:26:05
+-- Tiempo de generación: 29-11-2026 a las 23:55:53
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -219,7 +219,9 @@ INSERT INTO `bancos_detalles_pagos` (`id_banco_detalle_pago`, `id_detalle_pago`,
 (237, 281, 2853, 0, 1),
 (238, 282, 2871, 0, 1),
 (239, 283, 2871, 0, 1),
-(240, 284, 2865, 0, 1);
+(240, 284, 2865, 0, 1),
+(241, 285, 2853, 1, 1),
+(242, 285, 2853, 0, 1);
 
 -- --------------------------------------------------------
 
@@ -355,7 +357,8 @@ INSERT INTO `cambios_monedas` (`id_cambio_moneda`, `id_moneda`, `valor_moneda`, 
 (144, 1, 807.39, '2026-09-05 09:55:39', 1),
 (145, 1, 849.00, '2026-09-18 10:26:23', 1),
 (146, 1, 886.23, '2026-10-24 09:51:02', 1),
-(147, 1, 888.89, '2026-10-29 11:48:50', 1);
+(147, 1, 888.89, '2026-10-29 11:48:50', 1),
+(148, 1, 926.36, '2026-11-29 15:50:39', 1);
 
 -- --------------------------------------------------------
 
@@ -512,7 +515,9 @@ INSERT INTO `comprobantes_pagos` (`id_comprobante_pago`, `id_pago`, `path_compro
 (149, 'PAG-26190-00001-58', 'comprobantes_pagos_2026_07_10_00_47_24_22.jpg', 1),
 (150, 'PAG-26221-00001-44', 'comprobantes_pagos_2026_08_10_17_44_30_56.jpg', 1),
 (151, 'PAG-26227-00001-57', 'comprobantes_pagos_2026_08_16_19_00_02_21.jpg', 1),
-(152, 'PAG-26241-00001-89', 'comprobantes_pagos_2026_08_30_15_18_27_63.jpg', 1);
+(152, 'PAG-26241-00001-89', 'comprobantes_pagos_2026_08_30_15_18_27_63.jpg', 1),
+(153, 'PAG-26332-00001-44', 'comprobantes_pagos_2026_11_29_14_57_35_22.jpg', 1),
+(154, 'PAG-26332-00002-05', 'comprobantes_pagos_2026_11_29_18_39_50_64.jpg', 1);
 
 -- --------------------------------------------------------
 
@@ -563,6 +568,8 @@ INSERT INTO `deliveries` (`id_delivery`, `id_orden_entrega_presupuesto`, `id_dir
 ('DELI-26221-00001-04', 'FACT-26221-00001-60', 163, 'V12344567', 1),
 ('DELI-26227-00001-53', 'FACT-26227-00001-55', 164, 'V30485654', 1),
 ('DELI-26241-00001-05', 'FACT-26241-00001-92', 166, NULL, 1),
+('DELI-26332-00001-13', 'FACT-26332-00001-94', 174, NULL, 1),
+('DELI-26332-00001-16', 'FACT-26332-00001-39', 173, NULL, 1),
 ('DLVR-26243-00001-35', 'OEP-26243-00002-97', 167, 'V31766216', 1),
 ('DLVR-26243-00002-86', 'OEP-26243-00003-50', 169, NULL, 1),
 ('DLVR-26245-00001-26', 'OEP-26245-00001-13', 171, 'V31766217', 1);
@@ -627,7 +634,9 @@ INSERT INTO `detalles_pagos` (`id_detalle_pago`, `id_pago`, `id_metodo_pago`, `i
 (281, 'PAG-26296-00001-73', 2, 2, 19429.71, 1),
 (282, 'PAG-26298-00001-60', 2, 2, 6168.16, 1),
 (283, 'PAG-26300-00001-99', 2, 2, 53663.00, 1),
-(284, 'PAG-26304-00001-11', 2, 2, 5155.56, 1);
+(284, 'PAG-26304-00001-11', 2, 2, 5155.56, 1),
+(285, 'PAG-26332-00001-44', 1, 2, 105200.00, 1),
+(286, 'PAG-26332-00002-05', 3, 1, 175.39, 1);
 
 -- --------------------------------------------------------
 
@@ -711,7 +720,9 @@ INSERT INTO `direcciones` (`id_direccion`, `id_latitud_direccion`, `id_longitud_
 (169, 198, 193, 9, 1),
 (170, 199, 194, 9, 1),
 (171, 200, 195, 11, 1),
-(172, 201, 196, 9, 1);
+(172, 201, 196, 9, 1),
+(173, 202, 197, 11, 1),
+(174, 203, 198, 11, 1);
 
 -- --------------------------------------------------------
 
@@ -838,7 +849,9 @@ INSERT INTO `latitudes_direcciones` (`id_latitud_direccion`, `coordenada_latitud
 (198, '10.06942222656329|3', 1),
 (199, '10.075963918589267', 1),
 (200, '10.032604746460196|1', 1),
-(201, '10.066600419032278', 1);
+(201, '10.066600419032278', 1),
+(202, '9.8618411', 1),
+(203, '9.797632', 1);
 
 -- --------------------------------------------------------
 
@@ -918,7 +931,9 @@ INSERT INTO `longitudes_direcciones` (`id_longitud_direccion`, `coordenada_longi
 (193, '-69.33353662490846', 1),
 (194, '-69.3175558559267', 1),
 (195, '-69.2486901375624', 1),
-(196, '-69.31634902954103', 1);
+(196, '-69.31634902954103', 1),
+(197, '-69.612985', 1),
+(198, '-69.7729024', 1);
 
 -- --------------------------------------------------------
 
@@ -1137,7 +1152,7 @@ CREATE TABLE `monedas` (
 --
 
 INSERT INTO `monedas` (`id_moneda`, `nombre_moneda`, `simbolo_moneda`, `valor_moneda`, `status`) VALUES
-(1, 'DÓLAR', '$', 888.89, 1),
+(1, 'DÓLAR', '$', 926.36, 1),
 (2, 'BÓLIVAR', 'BS', 1.00, 1),
 (3, 'EURO', '€', 600.00, 1),
 (4, 'YUAN', '¥', 1250.50, 1),
@@ -1253,6 +1268,8 @@ INSERT INTO `ordenes_entregas_presupuestos` (`id_orden_entrega_presupuesto`, `ce
 ('FACT-26221-00001-60', 'V30485684', 258, 'V30485684', '2026-08-10 17:44:30', 8),
 ('FACT-26227-00001-55', 'V30485684', 258, 'V30485631', '2026-08-16 19:00:02', 8),
 ('FACT-26241-00001-92', '', 258, 'V30485684', '2026-08-30 15:18:27', 5),
+('FACT-26332-00001-39', '', 258, 'V30485684', '2026-11-29 14:57:35', 5),
+('FACT-26332-00001-94', '', 258, 'V30485684', '2026-11-29 18:39:50', 5),
 ('OEP-26240-00001-31', 'V30485684', 258, 'V15265756', '2026-08-29 16:21:45', 2),
 ('OEP-26243-00001-29', 'V30485684', 258, 'V29910249', '2026-09-01 17:54:49', 10),
 ('OEP-26243-00002-97', 'V30485684', 258, 'V11429340', '2026-09-01 18:50:03', 3),
@@ -1346,7 +1363,9 @@ INSERT INTO `pagos` (`id_pago`, `id_orden_entrega_presupuesto`, `fecha_pago`, `s
 ('PAG-26296-00001-73', 'OEP-26296-00003-31', '2026-10-24 15:06:40', 1),
 ('PAG-26298-00001-60', 'OEP-26298-00001-48', '2026-10-26 17:45:29', 1),
 ('PAG-26300-00001-99', 'OEP-26300-00002-61', '2026-10-28 17:16:55', 1),
-('PAG-26304-00001-11', 'OEP-26304-00001-88', '2026-11-01 21:24:39', 1);
+('PAG-26304-00001-11', 'OEP-26304-00001-88', '2026-11-01 21:24:39', 1),
+('PAG-26332-00001-44', 'FACT-26332-00001-39', '2026-11-29 00:00:00', 1),
+('PAG-26332-00002-05', 'FACT-26332-00001-94', '2026-11-29 00:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -1901,12 +1920,22 @@ INSERT INTO `presentaciones_productos` (`id_presentacion_producto`, `id_producto
 ('PRPR-26296-00037-66', 'PROD-26296-00001-53', 'PRES-26123-00001-28', 0, '', 1),
 ('PRPR-26298-00001-73', 'PROD-26296-00007-00', 'PRES-26123-00001-28', 0, '', 1),
 ('PRPR-26298-00002-51', 'PROD-26283-00012-51', 'PRES-26281-00001-92', 0, '', 1),
-('PRPR-26299-00001-29', 'PROD-26299-00001-54', 'PRES-26123-00001-28', 0, '', 1),
-('PRPR-26299-00002-08', 'PROD-26299-00002-67', 'PRES-26123-00001-28', 0, '', 1),
 ('PRPR-26299-00003-63', 'PROD-26271-00002-85', 'PRES-26123-00001-28', 0, '', 1),
 ('PRPR-26299-00004-61', 'PROD-26260-00001-35', 'PRES-26123-00001-28', 0, '', 1),
 ('PRPR-26300-00001-59', 'PROD-26300-00001-23', 'PRES-26123-00001-28', 0, '', 0),
-('PRPR-26300-00002-78', 'PROD-26293-00021-02', 'PRES-26281-00001-92', 0, '', 1);
+('PRPR-26300-00002-78', 'PROD-26293-00021-02', 'PRES-26281-00001-92', 0, '', 1),
+('PRPR-26332-00001-75', 'PROD-26299-00002-67', 'PRES-26123-00001-28', 1, '', 1),
+('PRPR-26332-00002-71', 'PROD-26299-00002-67', 'PRES-26159-00001-42', 1, '', 1),
+('PRPR-26332-00003-40', 'PROD-26299-00002-67', 'PRES-26159-00002-78', 1, '', 1),
+('PRPR-26332-00004-52', 'PROD-26299-00002-67', 'PRES-26159-00003-24', 1, '', 1),
+('PRPR-26332-00005-88', 'PROD-26299-00002-67', 'PRES-26177-00001-19', 1, '', 1),
+('PRPR-26332-00006-28', 'PROD-26299-00002-67', 'PRES-26177-00002-40', 1, '', 1),
+('PRPR-26332-00007-03', 'PROD-26299-00001-54', 'PRES-26123-00001-28', 1, '', 1),
+('PRPR-26332-00008-87', 'PROD-26299-00001-54', 'PRES-26159-00001-42', 1, '', 1),
+('PRPR-26332-00009-39', 'PROD-26299-00001-54', 'PRES-26159-00002-78', 1, '', 1),
+('PRPR-26332-00010-88', 'PROD-26299-00001-54', 'PRES-26159-00003-24', 1, '', 1),
+('PRPR-26332-00011-10', 'PROD-26299-00001-54', 'PRES-26177-00001-19', 1, '', 1),
+('PRPR-26332-00012-12', 'PROD-26299-00001-54', 'PRES-26177-00002-40', 1, '', 1);
 
 -- --------------------------------------------------------
 
@@ -2044,7 +2073,7 @@ INSERT INTO `productos` (`id_producto`, `id_unidad_medida`, `id_categoria_produc
 ('PROD-26296-00016-13', 2, 2, 'LIMPIA CERAMICA GRANEL 4LTS MARCA CLIC', 11.20, 5.00, 5.00, 1),
 ('PROD-26296-00017-25', 2, 2, 'CERA GRANEL GALON 4LTS MARCA CLIC', 10.00, 5.00, 5.00, 1),
 ('PROD-26296-00018-84', 2, 2, 'SUAVIZANTE GRANEL GALON 4LTS MARCA CLIC', 13.20, 5.00, 5.00, 1),
-('PROD-26299-00001-54', 2, 2, 'CLORO MARCA CLIC 1LT', 1.20, 12.00, 5.00, 1),
+('PROD-26299-00001-54', 2, 2, 'CLORO MARCA CLIC', 1.20, 6.00, 5.00, 1),
 ('PROD-26299-00002-67', 2, 2, 'CERA J.LACRUZ 1LT', 3.00, 10.00, 5.00, 1),
 ('PROD-26300-00001-23', 2, 2, 'Producto de prueba Omar', 10.00, 100.00, 5.00, 0);
 
@@ -2151,7 +2180,9 @@ INSERT INTO `productos_ordenes_entregas_presupuestos` (`id_producto_factura`, `i
 (357, 'OEP-26300-00002-61', 'PRPR-26293-00017-76', 2.00, 1),
 (358, 'OEP-26300-00002-61', 'PRPR-26300-00002-78', 1.00, 1),
 (359, 'OEP-26304-00001-88', 'PRPR-26283-00007-41', 1.00, 1),
-(360, 'OEP-26309-00001-70', 'PRPR-26293-00031-82', 1.00, 1);
+(360, 'OEP-26309-00001-70', 'PRPR-26293-00031-82', 1.00, 1),
+(361, 'FACT-26332-00001-39', 'PRPR-26332-00007-03', 5.00, 1),
+(362, 'FACT-26332-00001-94', 'PRPR-26332-00007-03', 1.00, 1);
 
 -- --------------------------------------------------------
 
@@ -2265,7 +2296,9 @@ INSERT INTO `referencias_detalles_pagos` (`id_referencia_detalle_pago`, `id_deta
 (226, 281, 4663, 1),
 (227, 282, 4043, 1),
 (228, 283, 5191, 1),
-(229, 284, 6546, 1);
+(229, 284, 6546, 1),
+(230, 285, 123456, 1),
+(231, 286, 123456, 1);
 
 -- --------------------------------------------------------
 
@@ -3046,7 +3079,7 @@ ALTER TABLE `bancos`
 -- AUTO_INCREMENT de la tabla `bancos_detalles_pagos`
 --
 ALTER TABLE `bancos_detalles_pagos`
-  MODIFY `id_banco_detalle_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=241;
+  MODIFY `id_banco_detalle_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=243;
 
 --
 -- AUTO_INCREMENT de la tabla `cambios_iva`
@@ -3058,7 +3091,7 @@ ALTER TABLE `cambios_iva`
 -- AUTO_INCREMENT de la tabla `cambios_monedas`
 --
 ALTER TABLE `cambios_monedas`
-  MODIFY `id_cambio_moneda` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=148;
+  MODIFY `id_cambio_moneda` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=149;
 
 --
 -- AUTO_INCREMENT de la tabla `categorias_productos`
@@ -3070,7 +3103,7 @@ ALTER TABLE `categorias_productos`
 -- AUTO_INCREMENT de la tabla `comprobantes_pagos`
 --
 ALTER TABLE `comprobantes_pagos`
-  MODIFY `id_comprobante_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=153;
+  MODIFY `id_comprobante_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
 
 --
 -- AUTO_INCREMENT de la tabla `descuentos_productos`
@@ -3082,13 +3115,13 @@ ALTER TABLE `descuentos_productos`
 -- AUTO_INCREMENT de la tabla `detalles_pagos`
 --
 ALTER TABLE `detalles_pagos`
-  MODIFY `id_detalle_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=285;
+  MODIFY `id_detalle_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=287;
 
 --
 -- AUTO_INCREMENT de la tabla `direcciones`
 --
 ALTER TABLE `direcciones`
-  MODIFY `id_direccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=173;
+  MODIFY `id_direccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=175;
 
 --
 -- AUTO_INCREMENT de la tabla `empresas_envios`
@@ -3100,13 +3133,13 @@ ALTER TABLE `empresas_envios`
 -- AUTO_INCREMENT de la tabla `latitudes_direcciones`
 --
 ALTER TABLE `latitudes_direcciones`
-  MODIFY `id_latitud_direccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=202;
+  MODIFY `id_latitud_direccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=204;
 
 --
 -- AUTO_INCREMENT de la tabla `longitudes_direcciones`
 --
 ALTER TABLE `longitudes_direcciones`
-  MODIFY `id_longitud_direccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=197;
+  MODIFY `id_longitud_direccion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=199;
 
 --
 -- AUTO_INCREMENT de la tabla `materias_primas_compras`
@@ -3190,7 +3223,7 @@ ALTER TABLE `productos_compras`
 -- AUTO_INCREMENT de la tabla `productos_ordenes_entregas_presupuestos`
 --
 ALTER TABLE `productos_ordenes_entregas_presupuestos`
-  MODIFY `id_producto_factura` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=361;
+  MODIFY `id_producto_factura` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=363;
 
 --
 -- AUTO_INCREMENT de la tabla `productos_producciones`
@@ -3208,7 +3241,7 @@ ALTER TABLE `productos_servicios`
 -- AUTO_INCREMENT de la tabla `referencias_detalles_pagos`
 --
 ALTER TABLE `referencias_detalles_pagos`
-  MODIFY `id_referencia_detalle_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=230;
+  MODIFY `id_referencia_detalle_pago` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=232;
 
 --
 -- AUTO_INCREMENT de la tabla `rutas`

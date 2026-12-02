@@ -29,7 +29,7 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
           </small>
         </div>
       </div>
-      
+
       <!-- Notificaciones -->
       <div class="nav-item dropdown custom-dropdown d-flex justify-content-center align-items-center">
         <a
@@ -59,9 +59,9 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
           </ul>
         </div>
       </div>
-      
+
       <div class="nav-item d-lg-none position-relative">
-        <button 
+        <button
           class="btn text-white p-2 rounded-circle hover-opacity"
           id="btnMasOpciones"
           data-bs-toggle="dropdown"
@@ -72,13 +72,13 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
         <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-1 p-2" style="min-width: 180px; border-radius: 12px; position: fixed; top: 56px; right: 10px; left: auto; z-index: 9999; background: #ffffff;">
           <!-- Exportar BD (solo para no clientes) -->
           <?php if (strtolower($_SESSION['nombreRol'] ?? '') !== 'cliente' && strtolower($_SESSION['rol'] ?? '') !== 'cliente'): ?>
-          <li>
-            <a href="#" id="btnExportarBDMovil" title="Exportar BD" class="dropdown-item d-flex align-items-center py-2 px-3 rounded mb-1 text-muted fw-semibold"
-              data-bs-toggle="modal" data-bs-target="#modalExportarBD">
-              <i class="fi fi-rr-database fs-5 me-3 text-primary"></i>
-              <span class="m-0">Exportar BD</span>
-            </a>
-          </li>
+            <li>
+              <a href="#" id="btnExportarBDMovil" title="Exportar BD" class="dropdown-item d-flex align-items-center py-2 px-3 rounded mb-1 text-muted fw-semibold"
+                data-bs-toggle="modal" data-bs-target="#modalExportarBD">
+                <i class="fi fi-rr-database fs-5 me-3 text-primary"></i>
+                <span class="m-0">Exportar BD</span>
+              </a>
+            </li>
           <?php endif; ?>
           <!-- Ayuda -->
           <li>
@@ -94,14 +94,14 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
 
       <!-- Exportar Base de Datos -->
       <?php if (strtolower($_SESSION['nombreRol'] ?? '') !== 'cliente' && strtolower($_SESSION['rol'] ?? '') !== 'cliente'): ?>
-      <div class="nav-item d-none d-lg-block">
-        <a href="#" id="btnExportarBD" title="Exportar BD" class="nav-link text-white p-2 position-relative d-flex align-items-center justify-content-center"
-          style="width: 38px; height: 38px;" data-bs-toggle="modal" data-bs-target="#modalExportarBD">
-          <i class="fi fi-rr-database fs-4"></i>
-        </a>
-      </div>
+        <div class="nav-item d-none d-lg-block">
+          <a href="#" id="btnExportarBD" title="Exportar BD" class="nav-link text-white p-2 position-relative d-flex align-items-center justify-content-center"
+            style="width: 38px; height: 38px;" data-bs-toggle="modal" data-bs-target="#modalExportarBD">
+            <i class="fi fi-rr-database fs-4"></i>
+          </a>
+        </div>
       <?php endif; ?>
-      
+
       <!-- Ayuda (visible solo en desktop) -->
       <div class="nav-item d-none d-lg-block">
         <button class="btn text-white btnAyudaFlotante p-2 rounded-circle hover-opacity"
@@ -111,7 +111,7 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
           <i class="fi fi-rr-interrogation fs-4"></i>
         </button>
       </div>
-      
+
       <!-- Carrito -->
       <div class="nav-item">
         <a href="#" class="nav-link text-white p-2 position-relative d-flex align-items-center justify-content-center"
@@ -122,7 +122,7 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
           </span>
         </a>
       </div>
-      
+
       <!-- Usuario -->
       <div class="nav-item dropdown dropdownUsuario">
         <a class="nav-link d-flex align-items-center p-1 rounded-pill hover-bg-white-10" href="#" role="button" aria-expanded="false"
@@ -354,7 +354,7 @@ $fotoPerfil = APP_URL . DIR_FOTOS . 'usuarios/' . $fotoPerfil[0];
             </div>
           </div>
           <div class="d-flex justify-content-between align-items-center bg-light rounded p-2">
-            <div class="d-flex align-items-center bg-white rounded border border-light shadow-sm px-1">
+            <div class="botoneraDetallePedido d-flex align-items-center bg-white rounded border border-light shadow-sm px-1">
               <button class="btn btn-sm text-muted p-1 px-2 btnResItemPedido">
                 <i class="fi fi-rr-minus"></i>
               </button>

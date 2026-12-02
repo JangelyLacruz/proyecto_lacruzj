@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Acceptance\humo;
+namespace Tests\Acceptance\interfaz;
 
 use Tests\Support\AcceptanceTester;
 
 /** 
  * @group anderson
  */
-final class pruebasUsuariosCest {
+final class pruebasInterfazUsuariosCest {
 
   public function verificarElementosLandingPage(AcceptanceTester $I): void {
     $I->meRedireccionoA('/');
@@ -102,7 +102,7 @@ final class pruebasUsuariosCest {
     $I->llenoElCampo('.modalRegistrar input[name="correo_usuario"]', 'qa-' . $sufijo . '@example.com');
     $I->llenoElCampo('.modalRegistrar input[name="usuario_usuario"]', 'qa' . $sufijo . '12');
     
-    $idRol= $I->obtengoElValueDeLaOption('.modalRegistrar select[name=\"id_rol\"]', 'value', 2);
+    $idRol = $I->tomoElValueDeLaOption('.modalRegistrar select[name="id_rol"]', 'value', 2);
     $I->assertTrue($idRol !== '', 'El formulario de registro debe cargar roles seleccionables.');
     $I->seleccionoLaOpcion('.modalRegistrar select[name="id_rol"]', $idRol);
     $I->abjuntoElArchivoAlCampoHTML('.modalRegistrar input[name="foto_usuario"]', 'src/assets/images/logo.png');
@@ -110,11 +110,11 @@ final class pruebasUsuariosCest {
     $I->llenoElCampo('.modalRegistrar input[name="contrasena1_usuario"]', 'Prueba1234');
     $I->llenoElCampo('.modalRegistrar input[name="contrasena2_usuario"]', 'Prueba1234');
 
-    $I->verificoBotonDeMostrarContrasena(
+    $I->verificoElBotonDeMostrarContrasena(
       '.modalRegistrar .btnMostrarOcultarContrasena',
       '.modalRegistrar input[name="contrasena1_usuario"]'
     );
-    $I->verificoBotonDeMostrarContrasena(
+    $I->verificoElBotonDeMostrarContrasena(
       '.modalRegistrar .grupoConfirmarContrasena .btnMostrarOcultarContrasena',
       '.modalRegistrar input[name="contrasena2_usuario"]'
     );

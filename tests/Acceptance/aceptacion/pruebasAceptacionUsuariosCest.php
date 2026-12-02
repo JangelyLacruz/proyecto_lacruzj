@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Acceptance\humo;
+namespace Tests\Acceptance\aceptacion;
 
 use Tests\Support\AcceptanceTester;
 
 /** 
  * @group anderson
 */
-final class pruebasInterfazUsuariosCest {
+final class pruebasAceptacionUsuariosCest {
   public function verificarRegistrarUnUsuario(AcceptanceTester $I): void {
     $I->amOnPage('/');
     $I->resetCookie('JLACRUZ');
@@ -55,11 +55,11 @@ final class pruebasInterfazUsuariosCest {
     $I->llenoElCampo('.modalRegistrar input[name="contrasena1_usuario"]', 'Prueba1234');
     $I->llenoElCampo('.modalRegistrar input[name="contrasena2_usuario"]', 'Prueba1234');
 
-    $I->verificoBotonDeMostrarContrasena(
+    $I->verificoElBotonDeMostrarContrasena(
       '.modalRegistrar .btnMostrarOcultarContrasena',
       '.modalRegistrar input[name="contrasena1_usuario"]'
     );
-    $I->verificoBotonDeMostrarContrasena(
+    $I->verificoElBotonDeMostrarContrasena(
       '.modalRegistrar .grupoConfirmarContrasena .btnMostrarOcultarContrasena',
       '.modalRegistrar input[name="contrasena2_usuario"]'
     );

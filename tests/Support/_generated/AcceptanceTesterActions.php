@@ -1,4 +1,4 @@
-<?php  //[STAMP] 845048d216b2d18b2ca978428d973f73
+<?php  //[STAMP] 952b0064609031b857298174337b851a
 // phpcs:ignoreFile
 namespace Tests\Support\_generated;
 
@@ -11802,35 +11802,37 @@ trait AcceptanceTesterActions
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
-     *
-     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDeLaImagen()
+     * Traduce un selector CSS con pseudo-clases (incluyendo :has, :is, :where, :not, :nth-child, etc.) a XPath.
+   * Si el selector ya es XPath o no contiene pseudo-clases CSS, devuelve el mismo string sin modificarlo.
+     * @see \Tests\Support\Helper\Acceptance::traduzcoCssAXpath()
      */
-    public function verificoLaCargaDeLaImagen(string $selectorCss): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('verificoLaCargaDeLaImagen', func_get_args()));
+    public function traduzcoCssAXpath(string $selector): string {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('traduzcoCssAXpath', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
-     *
-     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDeLaImagen()
+     * Traduce un selector CSS con pseudo-clases (incluyendo :has, :is, :where, :not, :nth-child, etc.) a XPath.
+   * Si el selector ya es XPath o no contiene pseudo-clases CSS, devuelve el mismo string sin modificarlo.
+     * @see \Tests\Support\Helper\Acceptance::traduzcoCssAXpath()
      */
-    public function tryToVerificoLaCargaDeLaImagen(string $selectorCss): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('verificoLaCargaDeLaImagen', func_get_args()));
+    public function tryToTraduzcoCssAXpath(string $selector): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('traduzcoCssAXpath', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes verificoLaCargaDeLaImagen and retries on failure.
+     * * Executes traduzcoCssAXpath and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDeLaImagen()
+     * @see \Tests\Support\Helper\Acceptance::traduzcoCssAXpath()
      */
-    public function retryVerificoLaCargaDeLaImagen(string $selectorCss) {
+    public function retryTraduzcoCssAXpath(string $selector) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('verificoLaCargaDeLaImagen', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('traduzcoCssAXpath', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -11873,111 +11875,6 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
-     */
-    public function cliqueoElCampo(string $selector, int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('cliqueoElCampo', func_get_args()));
-    }
-    /**
-     * [!] Method is generated. Documentation taken from corresponding module.
-     *
-     * [!] Test won't be stopped on fail. Error won't be logged 
-     *
-     * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
-     */
-    public function tryToCliqueoElCampo(string $selector, int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cliqueoElCampo', func_get_args()));
-    }
-    /**
-     * [!] Method is generated.
-     *
-     * * Executes cliqueoElCampo and retries on failure.
-     *
-     * Retry number and interval set by $I->retry();
-     *
-     * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
-     */
-    public function retryCliqueoElCampo(string $selector, int $timeout = 10) {
-        $retryNum      = $this->retryNum ?? 1;
-        $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cliqueoElCampo', func_get_args(), $retryNum, $retryInterval));
-    }
-
- 
-    /**
-     * [!] Method is generated. Documentation taken from corresponding module.
-     *
-     *
-     * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
-     */
-    public function llenoElCampo(string $selector, string $valor, int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('llenoElCampo', func_get_args()));
-    }
-    /**
-     * [!] Method is generated. Documentation taken from corresponding module.
-     *
-     * [!] Test won't be stopped on fail. Error won't be logged 
-     *
-     * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
-     */
-    public function tryToLlenoElCampo(string $selector, string $valor, int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('llenoElCampo', func_get_args()));
-    }
-    /**
-     * [!] Method is generated.
-     *
-     * * Executes llenoElCampo and retries on failure.
-     *
-     * Retry number and interval set by $I->retry();
-     *
-     * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
-     */
-    public function retryLlenoElCampo(string $selector, string $valor, int $timeout = 10) {
-        $retryNum      = $this->retryNum ?? 1;
-        $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('llenoElCampo', func_get_args(), $retryNum, $retryInterval));
-    }
-
- 
-    /**
-     * [!] Method is generated. Documentation taken from corresponding module.
-     *
-     *
-     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
-     */
-    public function seleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcion', func_get_args()));
-    }
-    /**
-     * [!] Method is generated. Documentation taken from corresponding module.
-     *
-     * [!] Test won't be stopped on fail. Error won't be logged 
-     *
-     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
-     */
-    public function tryToSeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcion', func_get_args()));
-    }
-    /**
-     * [!] Method is generated.
-     *
-     * * Executes seleccionoLaOpcion and retries on failure.
-     *
-     * Retry number and interval set by $I->retry();
-     *
-     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
-     */
-    public function retrySeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10) {
-        $retryNum      = $this->retryNum ?? 1;
-        $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcion', func_get_args(), $retryNum, $retryInterval));
-    }
-
- 
-    /**
-     * [!] Method is generated. Documentation taken from corresponding module.
-     *
-     *
      * @see \Tests\Support\Helper\Acceptance::abroElModal()
      */
     public function abroElModal(string $selectorBotonAbrir, string $selectorModalQueSeDebeAbrir, int $timeout = 10): void {
@@ -12013,34 +11910,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::cierroElModal()
+     * @see \Tests\Support\Helper\Acceptance::abroElModalDeEditarDelRegistro()
      */
-    public function cierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('cierroElModal', func_get_args()));
+    public function abroElModalDeEditarDelRegistro(string $textoBuscar, string $selectorTabla = ".tabla-ajax", string $selectorModal = ".modalActualizar", int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('abroElModalDeEditarDelRegistro', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::cierroElModal()
+     * @see \Tests\Support\Helper\Acceptance::abroElModalDeEditarDelRegistro()
      */
-    public function tryToCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cierroElModal', func_get_args()));
+    public function tryToAbroElModalDeEditarDelRegistro(string $textoBuscar, string $selectorTabla = ".tabla-ajax", string $selectorModal = ".modalActualizar", int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('abroElModalDeEditarDelRegistro', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes cierroElModal and retries on failure.
+     * * Executes abroElModalDeEditarDelRegistro and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::cierroElModal()
+     * @see \Tests\Support\Helper\Acceptance::abroElModalDeEditarDelRegistro()
      */
-    public function retryCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10) {
+    public function retryAbroElModalDeEditarDelRegistro(string $textoBuscar, string $selectorTabla = ".tabla-ajax", string $selectorModal = ".modalActualizar", int $timeout = 15) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cierroElModal', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('abroElModalDeEditarDelRegistro', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12048,34 +11945,69 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
+     * @see \Tests\Support\Helper\Acceptance::buscoEnDataTable()
      */
-    public function confirmoLaAlertaSweetAlert(int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('confirmoLaAlertaSweetAlert', func_get_args()));
+    public function buscoEnDataTable(string $textoBusqueda, string $selectorTabla = ".tabla-ajax", int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('buscoEnDataTable', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
+     * @see \Tests\Support\Helper\Acceptance::buscoEnDataTable()
      */
-    public function tryToConfirmoLaAlertaSweetAlert(int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('confirmoLaAlertaSweetAlert', func_get_args()));
+    public function tryToBuscoEnDataTable(string $textoBusqueda, string $selectorTabla = ".tabla-ajax", int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('buscoEnDataTable', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes confirmoLaAlertaSweetAlert and retries on failure.
+     * * Executes buscoEnDataTable and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
+     * @see \Tests\Support\Helper\Acceptance::buscoEnDataTable()
      */
-    public function retryConfirmoLaAlertaSweetAlert(int $timeout = 10) {
+    public function retryBuscoEnDataTable(string $textoBusqueda, string $selectorTabla = ".tabla-ajax", int $timeout = 15) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('confirmoLaAlertaSweetAlert', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('buscoEnDataTable', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::cambioDePestana()
+     */
+    public function cambioDePestana(string $selectorBotonTab, string $selectorPanelTab, int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('cambioDePestana', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::cambioDePestana()
+     */
+    public function tryToCambioDePestana(string $selectorBotonTab, string $selectorPanelTab, int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cambioDePestana', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes cambioDePestana and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::cambioDePestana()
+     */
+    public function retryCambioDePestana(string $selectorBotonTab, string $selectorPanelTab, int $timeout = 15) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cambioDePestana', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12118,34 +12050,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::veoElTexto()
+     * @see \Tests\Support\Helper\Acceptance::cierroElModal()
      */
-    public function veoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('veoElTexto', func_get_args()));
+    public function cierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('cierroElModal', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::veoElTexto()
+     * @see \Tests\Support\Helper\Acceptance::cierroElModal()
      */
-    public function tryToVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoElTexto', func_get_args()));
+    public function tryToCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cierroElModal', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes veoElTexto and retries on failure.
+     * * Executes cierroElModal and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::veoElTexto()
+     * @see \Tests\Support\Helper\Acceptance::cierroElModal()
      */
-    public function retryVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10) {
+    public function retryCierroElModal(string $selectorBotonCerrar, string $selectorModalContenedor, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoElTexto', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cierroElModal', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12153,34 +12085,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::verificoBotonDeMostrarContrasena()
+     * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
      */
-    public function verificoBotonDeMostrarContrasena(string $selectorBotonCambio, string $selectorInputQueCambia, string $estadoInicial = "contrasena"): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('verificoBotonDeMostrarContrasena', func_get_args()));
+    public function cliqueoElCampo(string $selector, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('cliqueoElCampo', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::verificoBotonDeMostrarContrasena()
+     * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
      */
-    public function tryToVerificoBotonDeMostrarContrasena(string $selectorBotonCambio, string $selectorInputQueCambia, string $estadoInicial = "contrasena"): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('verificoBotonDeMostrarContrasena', func_get_args()));
+    public function tryToCliqueoElCampo(string $selector, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cliqueoElCampo', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes verificoBotonDeMostrarContrasena and retries on failure.
+     * * Executes cliqueoElCampo and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::verificoBotonDeMostrarContrasena()
+     * @see \Tests\Support\Helper\Acceptance::cliqueoElCampo()
      */
-    public function retryVerificoBotonDeMostrarContrasena(string $selectorBotonCambio, string $selectorInputQueCambia, string $estadoInicial = "contrasena") {
+    public function retryCliqueoElCampo(string $selector, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('verificoBotonDeMostrarContrasena', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cliqueoElCampo', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12188,34 +12120,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::scroleoHastaElElemento()
+     * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
      */
-    public function scroleoHastaElElemento(string $selector, int $timeout = 20): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('scroleoHastaElElemento', func_get_args()));
+    public function confirmoLaAlertaSweetAlert(int $timeout = 10, bool $cerrarEncadenadas = true): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('confirmoLaAlertaSweetAlert', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::scroleoHastaElElemento()
+     * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
      */
-    public function tryToScroleoHastaElElemento(string $selector, int $timeout = 20): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('scroleoHastaElElemento', func_get_args()));
+    public function tryToConfirmoLaAlertaSweetAlert(int $timeout = 10, bool $cerrarEncadenadas = true): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('confirmoLaAlertaSweetAlert', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes scroleoHastaElElemento and retries on failure.
+     * * Executes confirmoLaAlertaSweetAlert and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::scroleoHastaElElemento()
+     * @see \Tests\Support\Helper\Acceptance::confirmoLaAlertaSweetAlert()
      */
-    public function retryScroleoHastaElElemento(string $selector, int $timeout = 20) {
+    public function retryConfirmoLaAlertaSweetAlert(int $timeout = 10, bool $cerrarEncadenadas = true) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('scroleoHastaElElemento', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('confirmoLaAlertaSweetAlert', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12223,34 +12155,174 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     * @see \Tests\Support\Helper\Acceptance::eliminoRegistroDeLaFila()
      */
-    public function veoElElemento(string $selector, int $timeout = 10): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('veoElElemento', func_get_args()));
+    public function eliminoRegistroDeLaFila(string $textoBuscar, string $selectorTabla = ".tabla-ajax", ?string $tituloEsperado = NULL, int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('eliminoRegistroDeLaFila', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     * @see \Tests\Support\Helper\Acceptance::eliminoRegistroDeLaFila()
      */
-    public function tryToVeoElElemento(string $selector, int $timeout = 10): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoElElemento', func_get_args()));
+    public function tryToEliminoRegistroDeLaFila(string $textoBuscar, string $selectorTabla = ".tabla-ajax", ?string $tituloEsperado = NULL, int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('eliminoRegistroDeLaFila', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes veoElElemento and retries on failure.
+     * * Executes eliminoRegistroDeLaFila and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     * @see \Tests\Support\Helper\Acceptance::eliminoRegistroDeLaFila()
      */
-    public function retryVeoElElemento(string $selector, int $timeout = 10) {
+    public function retryEliminoRegistroDeLaFila(string $textoBuscar, string $selectorTabla = ".tabla-ajax", ?string $tituloEsperado = NULL, int $timeout = 15) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoElElemento', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('eliminoRegistroDeLaFila', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::envioFormularioYConfirmo()
+     */
+    public function envioFormularioYConfirmo(string $selectorBotonSubmit, ?string $tituloEsperado = NULL, int $timeout = 20): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('envioFormularioYConfirmo', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::envioFormularioYConfirmo()
+     */
+    public function tryToEnvioFormularioYConfirmo(string $selectorBotonSubmit, ?string $tituloEsperado = NULL, int $timeout = 20): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('envioFormularioYConfirmo', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes envioFormularioYConfirmo and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::envioFormularioYConfirmo()
+     */
+    public function retryEnvioFormularioYConfirmo(string $selectorBotonSubmit, ?string $tituloEsperado = NULL, int $timeout = 20) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('envioFormularioYConfirmo', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoLaAlertaSweetAlert()
+     */
+    public function esperoLaAlertaSweetAlert(?string $tituloEsperado = NULL, ?string $textoEsperado = NULL, int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('esperoLaAlertaSweetAlert', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoLaAlertaSweetAlert()
+     */
+    public function tryToEsperoLaAlertaSweetAlert(?string $tituloEsperado = NULL, ?string $textoEsperado = NULL, int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('esperoLaAlertaSweetAlert', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes esperoLaAlertaSweetAlert and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoLaAlertaSweetAlert()
+     */
+    public function retryEsperoLaAlertaSweetAlert(?string $tituloEsperado = NULL, ?string $textoEsperado = NULL, int $timeout = 15) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoLaAlertaSweetAlert', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoLasOpcionesDelSelect()
+     */
+    public function esperoLasOpcionesDelSelect(string $selectorSelect, int $timeout = 20): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('esperoLasOpcionesDelSelect', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoLasOpcionesDelSelect()
+     */
+    public function tryToEsperoLasOpcionesDelSelect(string $selectorSelect, int $timeout = 20): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('esperoLasOpcionesDelSelect', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes esperoLasOpcionesDelSelect and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoLasOpcionesDelSelect()
+     */
+    public function retryEsperoLasOpcionesDelSelect(string $selectorSelect, int $timeout = 20) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoLasOpcionesDelSelect', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueCargueElDataTable()
+     */
+    public function esperoQueCargueElDataTable(string $selectorTabla = ".tabla-ajax", int $timeout = 20): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('esperoQueCargueElDataTable', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueCargueElDataTable()
+     */
+    public function tryToEsperoQueCargueElDataTable(string $selectorTabla = ".tabla-ajax", int $timeout = 20): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('esperoQueCargueElDataTable', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes esperoQueCargueElDataTable and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueCargueElDataTable()
+     */
+    public function retryEsperoQueCargueElDataTable(string $selectorTabla = ".tabla-ajax", int $timeout = 20) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoQueCargueElDataTable', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12293,34 +12365,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     * @see \Tests\Support\Helper\Acceptance::esperoValidacionCampo()
      */
-    public function meRedireccionoA(string $url, $timeout = 15): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('meRedireccionoA', func_get_args()));
+    public function esperoValidacionCampo(string $selector, string $claseEsperada = "validado", int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('esperoValidacionCampo', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     * @see \Tests\Support\Helper\Acceptance::esperoValidacionCampo()
      */
-    public function tryToMeRedireccionoA(string $url, $timeout = 15): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('meRedireccionoA', func_get_args()));
+    public function tryToEsperoValidacionCampo(string $selector, string $claseEsperada = "validado", int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('esperoValidacionCampo', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes meRedireccionoA and retries on failure.
+     * * Executes esperoValidacionCampo and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     * @see \Tests\Support\Helper\Acceptance::esperoValidacionCampo()
      */
-    public function retryMeRedireccionoA(string $url, $timeout = 15) {
+    public function retryEsperoValidacionCampo(string $selector, string $claseEsperada = "validado", int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('meRedireccionoA', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoValidacionCampo', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12328,34 +12400,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
      */
-    public function inicioSesion(): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('inicioSesion', func_get_args()));
+    public function llenoElCampo(string $selector, string $valor, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('llenoElCampo', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
      */
-    public function tryToInicioSesion(): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('inicioSesion', func_get_args()));
+    public function tryToLlenoElCampo(string $selector, string $valor, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('llenoElCampo', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes inicioSesion and retries on failure.
+     * * Executes llenoElCampo and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     * @see \Tests\Support\Helper\Acceptance::llenoElCampo()
      */
-    public function retryInicioSesion() {
+    public function retryLlenoElCampo(string $selector, string $valor, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('inicioSesion', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('llenoElCampo', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12363,34 +12435,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     * @see \Tests\Support\Helper\Acceptance::llenoElCampoDeTipoDinero()
      */
-    public function cierroSesion(): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('cierroSesion', func_get_args()));
+    public function llenoElCampoDeTipoDinero(string $selector, string $valor, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('llenoElCampoDeTipoDinero', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     * @see \Tests\Support\Helper\Acceptance::llenoElCampoDeTipoDinero()
      */
-    public function tryToCierroSesion(): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cierroSesion', func_get_args()));
+    public function tryToLlenoElCampoDeTipoDinero(string $selector, string $valor, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('llenoElCampoDeTipoDinero', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes cierroSesion and retries on failure.
+     * * Executes llenoElCampoDeTipoDinero and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     * @see \Tests\Support\Helper\Acceptance::llenoElCampoDeTipoDinero()
      */
-    public function retryCierroSesion() {
+    public function retryLlenoElCampoDeTipoDinero(string $selector, string $valor, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cierroSesion', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('llenoElCampoDeTipoDinero', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12398,34 +12470,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     * @see \Tests\Support\Helper\Acceptance::marcoODesmarcoElCheckbox()
      */
-    public function hagoUnaCapturaDePantalla(string $pathCapturaPantalla): void {
-        $this->getScenario()->runStep(new \Codeception\Step\Action('hagoUnaCapturaDePantalla', func_get_args()));
+    public function marcoODesmarcoElCheckbox(string $selector, bool $estadoDeseado, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('marcoODesmarcoElCheckbox', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     * @see \Tests\Support\Helper\Acceptance::marcoODesmarcoElCheckbox()
      */
-    public function tryToHagoUnaCapturaDePantalla(string $pathCapturaPantalla): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('hagoUnaCapturaDePantalla', func_get_args()));
+    public function tryToMarcoODesmarcoElCheckbox(string $selector, bool $estadoDeseado, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('marcoODesmarcoElCheckbox', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes hagoUnaCapturaDePantalla and retries on failure.
+     * * Executes marcoODesmarcoElCheckbox and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     * @see \Tests\Support\Helper\Acceptance::marcoODesmarcoElCheckbox()
      */
-    public function retryHagoUnaCapturaDePantalla(string $pathCapturaPantalla) {
+    public function retryMarcoODesmarcoElCheckbox(string $selector, bool $estadoDeseado, int $timeout = 10) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('hagoUnaCapturaDePantalla', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('marcoODesmarcoElCheckbox', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12433,34 +12505,279 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::obtengoElAtributoDelElemento()
+     * @see \Tests\Support\Helper\Acceptance::tomoLaPropOAtrDelElemento()
      */
-    public function obtengoElAtributoDelElemento(string $selector, string $atributo): string {
-        return $this->getScenario()->runStep(new \Codeception\Step\Action('obtengoElAtributoDelElemento', func_get_args()));
+    public function tomoLaPropOAtrDelElemento(string $selector, string $propiedadOAtributo) {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('tomoLaPropOAtrDelElemento', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::obtengoElAtributoDelElemento()
+     * @see \Tests\Support\Helper\Acceptance::tomoLaPropOAtrDelElemento()
      */
-    public function tryToObtengoElAtributoDelElemento(string $selector, string $atributo): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('obtengoElAtributoDelElemento', func_get_args()));
+    public function tryToTomoLaPropOAtrDelElemento(string $selector, string $propiedadOAtributo): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('tomoLaPropOAtrDelElemento', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes obtengoElAtributoDelElemento and retries on failure.
+     * * Executes tomoLaPropOAtrDelElemento and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::obtengoElAtributoDelElemento()
+     * @see \Tests\Support\Helper\Acceptance::tomoLaPropOAtrDelElemento()
      */
-    public function retryObtengoElAtributoDelElemento(string $selector, string $atributo) {
+    public function retryTomoLaPropOAtrDelElemento(string $selector, string $propiedadOAtributo) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('obtengoElAtributoDelElemento', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('tomoLaPropOAtrDelElemento', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::scroleoHastaElElemento()
+     */
+    public function scroleoHastaElElemento(string $selector, int $timeout = 20): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('scroleoHastaElElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::scroleoHastaElElemento()
+     */
+    public function tryToScroleoHastaElElemento(string $selector, int $timeout = 20): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('scroleoHastaElElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes scroleoHastaElElemento and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::scroleoHastaElElemento()
+     */
+    public function retryScroleoHastaElElemento(string $selector, int $timeout = 20) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('scroleoHastaElElemento', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
+     */
+    public function seleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
+     */
+    public function tryToSeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes seleccionoLaOpcion and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcion()
+     */
+    public function retrySeleccionoLaOpcion(string $selector, array|string $opcion, int $timeout = 10) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcion', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     */
+    public function seleccionoLaOpcionDelSidebar(string $ultimoTxtHref): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcionDelSidebar', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     */
+    public function tryToSeleccionoLaOpcionDelSidebar(string $ultimoTxtHref): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcionDelSidebar', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes seleccionoLaOpcionDelSidebar and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     */
+    public function retrySeleccionoLaOpcionDelSidebar(string $ultimoTxtHref) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcionDelSidebar', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDinamica()
+     */
+    public function seleccionoLaOpcionDinamica(string $selectorSelect, int $indice = 1, int $timeout = 20): string {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcionDinamica', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDinamica()
+     */
+    public function tryToSeleccionoLaOpcionDinamica(string $selectorSelect, int $indice = 1, int $timeout = 20): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcionDinamica', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes seleccionoLaOpcionDinamica and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDinamica()
+     */
+    public function retrySeleccionoLaOpcionDinamica(string $selectorSelect, int $indice = 1, int $timeout = 20) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcionDinamica', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::simuloGeolocalizacionEnNavegador()
+     */
+    public function simuloGeolocalizacionEnNavegador(float $latitud = 10.0666, float $longitud = -69.3175): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('simuloGeolocalizacionEnNavegador', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::simuloGeolocalizacionEnNavegador()
+     */
+    public function tryToSimuloGeolocalizacionEnNavegador(float $latitud = 10.0666, float $longitud = -69.3175): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('simuloGeolocalizacionEnNavegador', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes simuloGeolocalizacionEnNavegador and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::simuloGeolocalizacionEnNavegador()
+     */
+    public function retrySimuloGeolocalizacionEnNavegador(float $latitud = 10.0666, float $longitud = -69.3175) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('simuloGeolocalizacionEnNavegador', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     */
+    public function veoElElemento(string $selector, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('veoElElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     */
+    public function tryToVeoElElemento(string $selector, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoElElemento', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes veoElElemento and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElElemento()
+     */
+    public function retryVeoElElemento(string $selector, int $timeout = 10) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoElElemento', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElTexto()
+     */
+    public function veoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('veoElTexto', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElTexto()
+     */
+    public function tryToVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoElTexto', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes veoElTexto and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoElTexto()
+     */
+    public function retryVeoElTexto(string $texto, ?string $selector = NULL, int $timeout = 10) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoElTexto', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12538,34 +12855,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     * @see \Tests\Support\Helper\Acceptance::veoSiElElementoSePuedeVer()
      */
-    public function seleccionoLaOpcionDelSidebar(string $ultimoTxtHref) {
-        return $this->getScenario()->runStep(new \Codeception\Step\Action('seleccionoLaOpcionDelSidebar', func_get_args()));
+    public function veoSiElElementoSePuedeVer(string $selector): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('veoSiElElementoSePuedeVer', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     * @see \Tests\Support\Helper\Acceptance::veoSiElElementoSePuedeVer()
      */
-    public function tryToSeleccionoLaOpcionDelSidebar(string $ultimoTxtHref): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('seleccionoLaOpcionDelSidebar', func_get_args()));
+    public function tryToVeoSiElElementoSePuedeVer(string $selector): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoSiElElementoSePuedeVer', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes seleccionoLaOpcionDelSidebar and retries on failure.
+     * * Executes veoSiElElementoSePuedeVer and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::seleccionoLaOpcionDelSidebar()
+     * @see \Tests\Support\Helper\Acceptance::veoSiElElementoSePuedeVer()
      */
-    public function retrySeleccionoLaOpcionDelSidebar(string $ultimoTxtHref) {
+    public function retryVeoSiElElementoSePuedeVer(string $selector) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('seleccionoLaOpcionDelSidebar', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoSiElElementoSePuedeVer', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12573,34 +12890,34 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::elElementoSePuedeVer()
+     * @see \Tests\Support\Helper\Acceptance::verificoElBotonDeMostrarContrasena()
      */
-    public function elElementoSePuedeVer(string $selector): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\Action('elElementoSePuedeVer', func_get_args()));
+    public function verificoElBotonDeMostrarContrasena(string $selectorBotonCambio, string $selectorInputQueCambia, string $estadoInicial = "contrasena"): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('verificoElBotonDeMostrarContrasena', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::elElementoSePuedeVer()
+     * @see \Tests\Support\Helper\Acceptance::verificoElBotonDeMostrarContrasena()
      */
-    public function tryToElElementoSePuedeVer(string $selector): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('elElementoSePuedeVer', func_get_args()));
+    public function tryToVerificoElBotonDeMostrarContrasena(string $selectorBotonCambio, string $selectorInputQueCambia, string $estadoInicial = "contrasena"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('verificoElBotonDeMostrarContrasena', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes elElementoSePuedeVer and retries on failure.
+     * * Executes verificoElBotonDeMostrarContrasena and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::elElementoSePuedeVer()
+     * @see \Tests\Support\Helper\Acceptance::verificoElBotonDeMostrarContrasena()
      */
-    public function retryElElementoSePuedeVer(string $selector) {
+    public function retryVerificoElBotonDeMostrarContrasena(string $selectorBotonCambio, string $selectorInputQueCambia, string $estadoInicial = "contrasena") {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('elElementoSePuedeVer', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('verificoElBotonDeMostrarContrasena', func_get_args(), $retryNum, $retryInterval));
     }
 
  
@@ -12608,33 +12925,558 @@ trait AcceptanceTesterActions
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      *
-     * @see \Tests\Support\Helper\Acceptance::obtengoLaPropiedadOAtributo()
+     * @see \Tests\Support\Helper\Acceptance::verificoElementosEnElDOM()
      */
-    public function obtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo) {
-        return $this->getScenario()->runStep(new \Codeception\Step\Action('obtengoLaPropiedadOAtributo', func_get_args()));
+    public function verificoElementosEnElDOM(array $selectores): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('verificoElementosEnElDOM', func_get_args()));
     }
     /**
      * [!] Method is generated. Documentation taken from corresponding module.
      *
      * [!] Test won't be stopped on fail. Error won't be logged 
      *
-     * @see \Tests\Support\Helper\Acceptance::obtengoLaPropiedadOAtributo()
+     * @see \Tests\Support\Helper\Acceptance::verificoElementosEnElDOM()
      */
-    public function tryToObtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo): bool {
-        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('obtengoLaPropiedadOAtributo', func_get_args()));
+    public function tryToVerificoElementosEnElDOM(array $selectores): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('verificoElementosEnElDOM', func_get_args()));
     }
     /**
      * [!] Method is generated.
      *
-     * * Executes obtengoLaPropiedadOAtributo and retries on failure.
+     * * Executes verificoElementosEnElDOM and retries on failure.
      *
      * Retry number and interval set by $I->retry();
      *
-     * @see \Tests\Support\Helper\Acceptance::obtengoLaPropiedadOAtributo()
+     * @see \Tests\Support\Helper\Acceptance::verificoElementosEnElDOM()
      */
-    public function retryObtengoLaPropiedadOAtributo(string $selector, string $propiedadOAtributo) {
+    public function retryVerificoElementosEnElDOM(array $selectores) {
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
-        return $this->getScenario()->runStep(new \Codeception\Step\Retry('obtengoLaPropiedadOAtributo', func_get_args(), $retryNum, $retryInterval));
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('verificoElementosEnElDOM', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::activoModoPruebasConCookieTemp()
+     */
+    public function activoModoPruebasConCookieTemp(): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('activoModoPruebasConCookieTemp', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::activoModoPruebasConCookieTemp()
+     */
+    public function tryToActivoModoPruebasConCookieTemp(): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('activoModoPruebasConCookieTemp', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes activoModoPruebasConCookieTemp and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::activoModoPruebasConCookieTemp()
+     */
+    public function retryActivoModoPruebasConCookieTemp() {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('activoModoPruebasConCookieTemp', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     */
+    public function cierroSesion(): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('cierroSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     */
+    public function tryToCierroSesion(): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('cierroSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes cierroSesion and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::cierroSesion()
+     */
+    public function retryCierroSesion() {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('cierroSesion', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     */
+    public function inicioSesion(): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('inicioSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     */
+    public function tryToInicioSesion(): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('inicioSesion', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes inicioSesion and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::inicioSesion()
+     */
+    public function retryInicioSesion() {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('inicioSesion', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     */
+    public function meRedireccionoA(string $url, int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('meRedireccionoA', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     */
+    public function tryToMeRedireccionoA(string $url, int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('meRedireccionoA', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes meRedireccionoA and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::meRedireccionoA()
+     */
+    public function retryMeRedireccionoA(string $url, int $timeout = 15) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('meRedireccionoA', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::navegoAlModulo()
+     */
+    public function navegoAlModulo(string $ruta, ?string $selectorTabla = ".tabla-ajax", int $timeout = 20): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('navegoAlModulo', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::navegoAlModulo()
+     */
+    public function tryToNavegoAlModulo(string $ruta, ?string $selectorTabla = ".tabla-ajax", int $timeout = 20): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('navegoAlModulo', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes navegoAlModulo and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::navegoAlModulo()
+     */
+    public function retryNavegoAlModulo(string $ruta, ?string $selectorTabla = ".tabla-ajax", int $timeout = 20) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('navegoAlModulo', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::recargoLaPagina()
+     */
+    public function recargoLaPagina() {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('recargoLaPagina', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::recargoLaPagina()
+     */
+    public function tryToRecargoLaPagina(): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('recargoLaPagina', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes recargoLaPagina and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::recargoLaPagina()
+     */
+    public function retryRecargoLaPagina() {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('recargoLaPagina', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDelRecurso()
+     */
+    public function verificoLaCargaDelRecurso(string $rutaRelativa, int $timeout = 15): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('verificoLaCargaDelRecurso', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDelRecurso()
+     */
+    public function tryToVerificoLaCargaDelRecurso(string $rutaRelativa, int $timeout = 15): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('verificoLaCargaDelRecurso', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes verificoLaCargaDelRecurso and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDelRecurso()
+     */
+    public function retryVerificoLaCargaDelRecurso(string $rutaRelativa, int $timeout = 15) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('verificoLaCargaDelRecurso', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDeLaImagen()
+     */
+    public function verificoLaCargaDeLaImagen(string $selectorCss): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('verificoLaCargaDeLaImagen', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDeLaImagen()
+     */
+    public function tryToVerificoLaCargaDeLaImagen(string $selectorCss): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('verificoLaCargaDeLaImagen', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes verificoLaCargaDeLaImagen and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::verificoLaCargaDeLaImagen()
+     */
+    public function retryVerificoLaCargaDeLaImagen(string $selectorCss) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('verificoLaCargaDeLaImagen', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::actualizoEnBaseDeDatosDePruebas()
+     */
+    public function actualizoEnBaseDeDatosDePruebas(string $tabla, array $datos, array $criterios, string $bd = "principal"): int {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('actualizoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::actualizoEnBaseDeDatosDePruebas()
+     */
+    public function tryToActualizoEnBaseDeDatosDePruebas(string $tabla, array $datos, array $criterios, string $bd = "principal"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('actualizoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes actualizoEnBaseDeDatosDePruebas and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::actualizoEnBaseDeDatosDePruebas()
+     */
+    public function retryActualizoEnBaseDeDatosDePruebas(string $tabla, array $datos, array $criterios, string $bd = "principal") {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('actualizoEnBaseDeDatosDePruebas', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::ejecutoSqlEnBaseDeDatosDePruebas()
+     */
+    public function ejecutoSqlEnBaseDeDatosDePruebas(string $sql, array $params = [], string $bd = "principal"): array {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('ejecutoSqlEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::ejecutoSqlEnBaseDeDatosDePruebas()
+     */
+    public function tryToEjecutoSqlEnBaseDeDatosDePruebas(string $sql, array $params = [], string $bd = "principal"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('ejecutoSqlEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes ejecutoSqlEnBaseDeDatosDePruebas and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::ejecutoSqlEnBaseDeDatosDePruebas()
+     */
+    public function retryEjecutoSqlEnBaseDeDatosDePruebas(string $sql, array $params = [], string $bd = "principal") {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('ejecutoSqlEnBaseDeDatosDePruebas', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::insertoEnBaseDeDatosDePruebas()
+     */
+    public function insertoEnBaseDeDatosDePruebas(string $tabla, array $datos, string $bd = "principal"): string {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('insertoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::insertoEnBaseDeDatosDePruebas()
+     */
+    public function tryToInsertoEnBaseDeDatosDePruebas(string $tabla, array $datos, string $bd = "principal"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('insertoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes insertoEnBaseDeDatosDePruebas and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::insertoEnBaseDeDatosDePruebas()
+     */
+    public function retryInsertoEnBaseDeDatosDePruebas(string $tabla, array $datos, string $bd = "principal") {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('insertoEnBaseDeDatosDePruebas', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::noVeoEnBaseDeDatosDePruebas()
+     */
+    public function noVeoEnBaseDeDatosDePruebas(string $tabla, array $criterios, string $bd = "principal"): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('noVeoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::noVeoEnBaseDeDatosDePruebas()
+     */
+    public function tryToNoVeoEnBaseDeDatosDePruebas(string $tabla, array $criterios, string $bd = "principal"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('noVeoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes noVeoEnBaseDeDatosDePruebas and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::noVeoEnBaseDeDatosDePruebas()
+     */
+    public function retryNoVeoEnBaseDeDatosDePruebas(string $tabla, array $criterios, string $bd = "principal") {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('noVeoEnBaseDeDatosDePruebas', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoDeBaseDeDatosDePruebas()
+     */
+    public function obtengoDeBaseDeDatosDePruebas(string $tabla, string $columna, array $criterios, string $bd = "principal"): mixed {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('obtengoDeBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoDeBaseDeDatosDePruebas()
+     */
+    public function tryToObtengoDeBaseDeDatosDePruebas(string $tabla, string $columna, array $criterios, string $bd = "principal"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('obtengoDeBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes obtengoDeBaseDeDatosDePruebas and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::obtengoDeBaseDeDatosDePruebas()
+     */
+    public function retryObtengoDeBaseDeDatosDePruebas(string $tabla, string $columna, array $criterios, string $bd = "principal") {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('obtengoDeBaseDeDatosDePruebas', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoEnBaseDeDatosDePruebas()
+     */
+    public function veoEnBaseDeDatosDePruebas(string $tabla, array $criterios, string $bd = "principal"): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('veoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoEnBaseDeDatosDePruebas()
+     */
+    public function tryToVeoEnBaseDeDatosDePruebas(string $tabla, array $criterios, string $bd = "principal"): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('veoEnBaseDeDatosDePruebas', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes veoEnBaseDeDatosDePruebas and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::veoEnBaseDeDatosDePruebas()
+     */
+    public function retryVeoEnBaseDeDatosDePruebas(string $tabla, array $criterios, string $bd = "principal") {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('veoEnBaseDeDatosDePruebas', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     */
+    public function hagoUnaCapturaDePantalla(string $pathCapturaPantalla): void {
+        $this->getScenario()->runStep(new \Codeception\Step\Action('hagoUnaCapturaDePantalla', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     */
+    public function tryToHagoUnaCapturaDePantalla(string $pathCapturaPantalla): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('hagoUnaCapturaDePantalla', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes hagoUnaCapturaDePantalla and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::hagoUnaCapturaDePantalla()
+     */
+    public function retryHagoUnaCapturaDePantalla(string $pathCapturaPantalla) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('hagoUnaCapturaDePantalla', func_get_args(), $retryNum, $retryInterval));
     }
 }

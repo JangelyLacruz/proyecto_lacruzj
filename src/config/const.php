@@ -4,7 +4,7 @@
 
 
 //Busqueda de variables de entorno en el servidor
-$rutaCredenciales = dirname(__DIR__,3) . '/.env.php';
+$rutaCredenciales = dirname(__DIR__, 3) . '/.env.php';
 if (file_exists($rutaCredenciales)) {
   $variablesEntornoHosting = require_once $rutaCredenciales;
 }
@@ -19,7 +19,6 @@ define('DB_PASS', $variablesEntornoHosting['DB_PASS'] ?? $_ENV['DB_PASS'] ?? '')
 // #region [ CONSTANTES DE LA APP ]
 
 const DIR_FOTOS = "src/assets/fotosModulos/";
-
 $PROTOCOLO = 'http://';
 if (
   (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ||
@@ -28,12 +27,11 @@ if (
 ) {
   $PROTOCOLO = 'https://';
 }
-
 define('HOSTING', ($_SERVER['HTTP_HOST'] ?? 'localhost'));
 define('APP_URL', $PROTOCOLO .  HOSTING . (HOSTING === 'localhost' ? "/proyecto-lacruz-j/" : '/'));
-define('APP_DIR_ROOT',$_SERVER['DOCUMENT_ROOT'] . (HOSTING === 'localhost' ? "/proyecto-lacruz-j/" : '/'));
+define('APP_DIR_ROOT', $_SERVER['DOCUMENT_ROOT'] . (HOSTING === 'localhost' ? "/proyecto-lacruz-j/" : '/'));
 const modoDev = true;
-const coorJLACRUZ = ['latitud' => 10.02884, 'longitud' => -69.25703];
+const coorJLACRUZ = ['latitud' => 10.0286389, 'longitud' => -69.2586321];
 const APP_NAME = "MULTISERVICIOS JLACRUZ C.A.";
 const APP_SESSION_NAME = "JLACRUZ";
 date_default_timezone_set("America/Caracas");

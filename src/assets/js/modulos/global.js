@@ -169,7 +169,7 @@ export const tokenCSRF = $('meta[name="TOKEN_CSRF"]').attr('content');
 export const encabezadosPeticiones = new Headers();
 encabezadosPeticiones.append('X-TOKEN-CSRF', tokenCSRF);
 encabezadosPeticiones.append('X-ES-AJAX', true);
-export const coorJLACRUZ = [10.063276, -69.31708];
+export const coorJLACRUZ = [10.0286389, -69.2586321];
 export let socket;
 let peticionesEnVuelo = new Map();
 
@@ -1990,19 +1990,70 @@ async function initEcommerce() {
   listarItemPanelCarritoPedido();
 
 }
+let funcionHabilitarBotoneraProductos = (detalleSS, cantidadActual, botonQueLoLlama) => {
+
+  let id_presentacion_producto = botonQueLoLlama.data();
+  id_presentacion_producto = id_presentacion_producto.id_presentacion_producto ?? id_presentacion_producto.info.id_presentacion_producto
+
+  console.log({ detalleSS, cantidadActual, botonQueLoLlama, id_presentacion_producto, });
+
+  //Habilitar o deshabilitar en el offCanvas
+  let botonera = (claseBoton) => {
+    let botonera = $('.botoneraDetallePedido').filter(function () {
+      return $(this).data('id_presentacion_producto') == id_presentacion_producto;
+    });
+    console.log({botonera, btn: botonera.find(claseBoton)})
+    return botonera.find(claseBoton);
+  }
+
+  let btnSumar = botonera('.btnSumItemPedido');
+  let btnRestar = botonera('.btnResItemPedido');
+
+  let cantidadTotalActual = parseFloat(detalleSS.cantidad_pmp) * parseFloat(cantidadActual);
+  let cantidadTotalActualSiguiente = parseFloat(detalleSS.cantidad_pmp) * parseFloat(cantidadActual + 1);
+  let stock = parseFloat(detalleSS.stock_producto);
+
+  //Habilitar o deshabilitar en el catalogo 
+  let habODeshabBtnProductoCatalogo = (habilitarODeshabilitar) => {
+    let listaProductosCatalogo = $('#tapCatalogoProductos');
+    if (listaProductosCatalogo.length > 0) {
+      if (listaProductosCatalogo.length <= 0) return;
+      let botonCorrespondiente = listaProductosCatalogo.find(`td:contains("${id_presentacion_producto}")`).closest('tr').find('.btnAggProdSerCarrito');
+      if (habilitarODeshabilitar == 'habilitar') botonCorrespondiente.attr('disabled', false);
+      else if (habilitarODeshabilitar == 'deshabilitar') botonCorrespondiente.attr('disabled', true);
+    }
+  }
+
+  //btn restar
+  if (cantidadActual == 1) {
+    $(btnRestar).attr('disabled', true)
+  } else {
+    $(btnRestar).attr('disabled', false)
+  }
+
+  //btn sumar
+  if (cantidadTotalActual >= stock || cantidadTotalActualSiguiente > stock) {
+    $(btnSumar).attr('disabled', true)
+    habODeshabBtnProductoCatalogo('deshabilitar');
+  } else {
+    $(btnSumar).attr('disabled', false);
+    habODeshabBtnProductoCatalogo('habilitar');
+  }
+}
 export async function listarItemPanelCarritoPedido() {
   let itemCarrito = objCacheSS.getItem('itemsCarritoPedido');
   $('.depositoDetallesPedido').empty()
+
   if (itemCarrito?.productos) {
-    let { productos, servicios } = itemCarrito;
+    let { productos } = itemCarrito;
     for (const info of Object.values(productos)) {
       let contenedorDetalles = $('.panelCotizacionPedido').find('.depositoDetallesPedido')
       let molde = $('.panelCotizacionPedido').find('.moldeItemPedido').clone();
       let {
-        cantidad,
         nombre_producto,
         nombre_presentacion,
-        foto_presentacion
+        foto_presentacion,
+        id_presentacion_producto
       } = info
 
       molde.data({
@@ -2014,21 +2065,22 @@ export async function listarItemPanelCarritoPedido() {
       molde.find('.imagenItemPedido').attr('src', rutaFotos + 'presentaciones_productos/' + foto);
       molde.find('.cantidadItemCarrito').text(info.cantidad)
       molde.removeClass('d-none moldeItemPedido').addClass('itemPedido');
+      molde.find('.botoneraDetallePedido').data('id_presentacion_producto', id_presentacion_producto);
       contenedorDetalles.append(molde);
+      funcionHabilitarBotoneraProductos(info, info.cantidad, molde.find('.botoneraDetallePedido'));
     }
   }
   await recalcularTotalesPedido();
 }
 function sumarRestarItemCarritoPedido() {
   let detalle = $(this).closest('.itemPedido');
-  let { id_producto, tipo_item, id_presentacion_producto } = detalle.data();
+  let { tipo_item, id_presentacion_producto } = detalle.data();
+  let detalleSS = objCacheSS.getItem('itemsCarritoPedido/' + tipo_item + '/' + id_presentacion_producto);
   const cantidadItem = $(this).siblings(".cantidadItemCarrito");
   let cantidadActual = parseInt(cantidadItem.text() || 0);
-  if ($(this).hasClass('btnSumItemPedido')) {
-    cantidadActual++;
-  } else if ($(this).hasClass('btnResItemPedido') && cantidadActual > 1) {
-    cantidadActual--;
-  }
+  if ($(this).hasClass('btnSumItemPedido')) cantidadActual++;
+  else if ($(this).hasClass('btnResItemPedido') && cantidadActual > 1) cantidadActual--;
+  funcionHabilitarBotoneraProductos(detalleSS, cantidadActual, $(this).closest('.botoneraDetallePedido'));
   cantidadItem.text(cantidadActual);
   objCacheSS.setItem('itemsCarritoPedido/' + tipo_item + '/' + id_presentacion_producto + '/cantidad', cantidadActual);
   recalcularTotalesPedido();
@@ -2272,7 +2324,6 @@ async function cargarMapaPedido(e) {
   }, 200);
 
   try {
-
     const contenedorMapa = L.DomUtil.get('contenedorMapaPedido');
     if (contenedorMapa && contenedorMapa._leaflet_id) {
       if (instanciaMapa) {
@@ -2328,7 +2379,7 @@ async function cargarMapaPedido(e) {
 
       // Ubicación de JLACRUZ
       const iconoJLACRUZ = L.divIcon({ className: 'iconoHamburguesa' });
-      const marcadorJLACRUZ = L.marker([10.063276, -69.31708], { icon: iconoJLACRUZ }).addTo(mapa).bindPopup('JLACRUZ');
+      const marcadorJLACRUZ = L.marker(coorJLACRUZ, { icon: iconoJLACRUZ }).addTo(mapa).bindPopup('JLACRUZ');
 
       // Capa de visualización      
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

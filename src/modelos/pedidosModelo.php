@@ -638,6 +638,7 @@ class pedidosModelo extends conexion {
     unset($objPresentacion);
 
     $descuentoStocks = [];
+    $totalProductos = 0;
     foreach ($this->productosPedido as $producto) {
       $productoBD = $productosBD[$producto['id_producto']];
       $presentacionBD = $presentacionesBD[$producto['id_presentacion']];
@@ -647,8 +648,8 @@ class pedidosModelo extends conexion {
       if ($cantidadBruta >= 20) {
         $subTotalDescuento = $subtotalBase - ($subtotalBase * 0.1);
       }
-      $totalPagar += $subTotalDescuento;
 
+      $totalProductos += $subTotalDescuento;
       // Validamos que el stock disponible sea suficiente
       if ($cantidadBruta > $productoBD['stock_producto']) {
         $error();
@@ -666,6 +667,7 @@ class pedidosModelo extends conexion {
         'cantidadActual' => $productoBD['stock_producto']
       ];
     }
+    $totalPagar +=  $totalProductos * $dolar['valor_moneda'];
 
     // Delivery
     $infoRuta = $this->calcularKmPorCarretera([
@@ -692,9 +694,16 @@ class pedidosModelo extends conexion {
     ]);
     unset($objRutas);
     if (isset($rutaBD['icono'])) return $rutaBD;
-    $totalPagar += ($rutaBD['precio_ruta'] * $infoRuta['km_recorrido']) * $dolar['valor_moneda'];
+    $precioDelivery = ($rutaBD['precio_ruta'] * $infoRuta['km_recorrido']) * $dolar['valor_moneda'];
+    $totalPagar += $precioDelivery;
+    $totalPagar = round($totalPagar, 2);
 
-    //Validamos que haya pagado completo
+    // Validamos que haya pagado completo
+
+
+    $totalPagar= round(($totalPagar += 0.16 * $totalPagar )/ $dolar['valor_moneda'],2);
+    $totalPagado= round($totalPagado/$dolar['valor_moneda'],2);
+
     if ($totalPagado < $totalPagar) {
       $error();
       return [
@@ -702,6 +711,12 @@ class pedidosModelo extends conexion {
         'titulo' => 'Pago Incompleto',
         'texto' => 'No puede registrar un pedido sin cancelar la totalidad del mismo',
         'icono' => 'warning',
+        'cantidadKm' => $infoRuta['km_recorrido'],
+        'precioRuta' => ($rutaBD['precio_ruta'] * $infoRuta['km_recorrido']),
+        'valorDolar' => $dolar['valor_moneda'],
+        'totalProductos' => $totalProductos,
+        'totalPagado' => $totalPagado,
+        'totalPagar' => $totalPagar,
       ];
     }
 
