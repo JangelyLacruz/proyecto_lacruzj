@@ -1,4 +1,4 @@
-<?php  //[STAMP] 952b0064609031b857298174337b851a
+<?php  //[STAMP] 2699e536747924f54afc59b92e3e938f
 // phpcs:ignoreFile
 namespace Tests\Support\_generated;
 
@@ -12358,6 +12358,41 @@ trait AcceptanceTesterActions
         $retryNum      = $this->retryNum ?? 1;
         $retryInterval = $this->retryInterval ?? 200;
         return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoQueCargueElJS', func_get_args(), $retryNum, $retryInterval));
+    }
+
+ 
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueElElementoNoEsteVisible()
+     */
+    public function esperoQueElElementoNoEsteVisible(string $selector, int $timeout = 10) {
+        return $this->getScenario()->runStep(new \Codeception\Step\Action('esperoQueElElementoNoEsteVisible', func_get_args()));
+    }
+    /**
+     * [!] Method is generated. Documentation taken from corresponding module.
+     *
+     * [!] Test won't be stopped on fail. Error won't be logged 
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueElElementoNoEsteVisible()
+     */
+    public function tryToEsperoQueElElementoNoEsteVisible(string $selector, int $timeout = 10): bool {
+        return $this->getScenario()->runStep(new \Codeception\Step\TryTo('esperoQueElElementoNoEsteVisible', func_get_args()));
+    }
+    /**
+     * [!] Method is generated.
+     *
+     * * Executes esperoQueElElementoNoEsteVisible and retries on failure.
+     *
+     * Retry number and interval set by $I->retry();
+     *
+     * @see \Tests\Support\Helper\Acceptance::esperoQueElElementoNoEsteVisible()
+     */
+    public function retryEsperoQueElElementoNoEsteVisible(string $selector, int $timeout = 10) {
+        $retryNum      = $this->retryNum ?? 1;
+        $retryInterval = $this->retryInterval ?? 200;
+        return $this->getScenario()->runStep(new \Codeception\Step\Retry('esperoQueElElementoNoEsteVisible', func_get_args(), $retryNum, $retryInterval));
     }
 
  

@@ -8,6 +8,7 @@ use Tests\Support\AcceptanceTester;
 
 /**
  * @group anderson
+ * 
  */
 final class pruebasAceptacionRutasCest {
   private string $rutaCreada = '';
@@ -21,7 +22,6 @@ final class pruebasAceptacionRutasCest {
   public function verificarRegistrarRuta(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/rutas');
-
     $this->rutaCreada = 'RUTA QA ' . strtoupper(bin2hex(random_bytes(3)));
 
     $I->abroElModal('button[data-bs-target=".modalRegistrar"]', '.modalRegistrar');
@@ -95,7 +95,7 @@ final class pruebasAceptacionRutasCest {
       'status' => 1,
     ]);
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

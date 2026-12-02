@@ -663,6 +663,10 @@ class Acceptance extends \Codeception\Module {
       return domListo && jqueryListo && fetchLocalListo && spinnerOculto;
     ", $timeout);
   }
+  public function esperoQueElElementoNoEsteVisible(string $selector, int $timeout = 10) {
+    $I = $this->getWebDriver();
+    $I->waitForElementNotVisible($selector, $timeout);
+  }
   public function esperoValidacionCampo(string $selector, string $claseEsperada = 'validado', int $timeout = 10): void {
     $I = $this->getWebDriver();
     $selector = $this->traduzcoCssAXpath($selector);
@@ -981,6 +985,8 @@ class Acceptance extends \Codeception\Module {
 
   // #region [ NAVEGACIÓN URL Y SIDEBAR ] COMIENZO
   public function activoModoPruebasConCookieTemp(): void {
+    $_ENV['MODO_TESTEO'] = true;
+    $_COOKIE['TEMP'] = 'true';
     $I = $this->getWebDriver();
     $urlActual = (string) $I->executeJS("return window.location.href || '';");
     if ($urlActual === '' || $urlActual === 'about:blank' || str_starts_with($urlActual, 'data:')) {
@@ -990,15 +996,21 @@ class Acceptance extends \Codeception\Module {
     $I->setCookie('TEMP', 'true', ['path' => '/']);
     $I->seeCookie('TEMP');
   }
-  public function cierroSesion(): void {
-    $this->cliqueoElCampo('.dropdownUsuario');
-    $this->cliqueoElCampo('.dropdown-menu.dropdown-menu-end .btnCerrarSession');
-    $this->confirmoLaAlertaSweetAlert();
-    $this->esperoQueCargueElJS();
-    $this->veoElElemento('.formularioAjax.login');
-    $this->meRedireccionoA('/');
+  private function cargarVariablesSesionDePruebas(): void {
+    $_ENV['MODO_TESTEO'] = true;
+    $_COOKIE['TEMP'] = 'true';
+    $ahora = new DateTime();
+    $ahora->modify('+5 minutes'); // Al ahora le sumamos 5 minutos de validez de la sesión
+    $_SESSION['cedula'] = 'V30485684';
+    $_SESSION['nombre'] = 'Anderson';
+    $_SESSION['apellido'] = 'Freitez';
+    $_SESSION['usuario'] = 'Ander123';
+    $_SESSION['rol'] = 1;
+    $_SESSION['nombreRol'] = 'Super Administrador';
+    $_SESSION['foto'] = '';
+    $_SESSION['ultimo_inicio_sesion'] = $ahora->format('Y-m-d H:i:s');
   }
-  public function inicioSesion(): void {
+  public function cierroSesion(): void {
     $I = $this->getWebDriver();
     $sesion = $I->grabCookie('JLACRUZ');
     $cedulaSesion = $I->executeJS("
@@ -1007,7 +1019,34 @@ class Acceptance extends \Codeception\Module {
       else return false;
     ");
     $estamosDentro = $this->veoSiElElementoSePuedeVer('.sidebarToggle');
-    if (!empty($sesion) && $estamosDentro && $cedulaSesion != false) return;
+    if (!empty($sesion) && $estamosDentro && $cedulaSesion != false) {
+      $this->cliqueoElCampo('.dropdownUsuario');
+      $this->cliqueoElCampo('.dropdown-menu.dropdown-menu-end .btnCerrarSession');
+      $this->confirmoLaAlertaSweetAlert();
+      $this->esperoQueCargueElJS();
+      $this->veoElElemento('.formularioAjax.login');
+      $this->meRedireccionoA('/');
+    }
+  }
+  public function inicioSesion(): void {
+    $_ENV['MODO_TESTEO'] = true;
+    $_COOKIE['TEMP'] = 'true';
+
+    $I = $this->getWebDriver();
+    $sesion = $I->grabCookie('JLACRUZ');
+    $cedulaSesion = $I->executeJS("
+      const cedulaSesion = document.querySelector('.cedulaIS');
+      if(cedulaSesion !== null && cedulaSesion.value !== '') return cedulaSesion;
+      else return false;
+    ");
+    $estamosDentro = $this->veoSiElElementoSePuedeVer('.sidebarToggle');
+    if (!empty($sesion) && $estamosDentro && $cedulaSesion != false) {
+      if (empty($I->grabCookie('TEMP'))) {
+        $this->activoModoPruebasConCookieTemp();
+      }
+      $this->cargarVariablesSesionDePruebas();
+      return;
+    }
 
     $this->meRedireccionoA('/');
     $I->resetCookie('JLACRUZ');
@@ -1025,22 +1064,9 @@ class Acceptance extends \Codeception\Module {
     $I->seeCookie('TEMP');
     $I->seeCookie('JLACRUZ');
 
-    $ahora = new DateTime();
-    $ahora->modify('+5 minutes'); //Al ahora le sumamos 5 minutos de validez de la sesion
-    $ahoraBD = $ahora->format('Y-m-d H:i:s');
-    $_SESSION['cedula'] = 'V30485684';
-    $_SESSION['nombre'] = 'Anderson';
-    $_SESSION['apellido'] = 'Freitez';
-    $_SESSION['usuario'] = 'Ander123';
-    $_SESSION['rol'] = 1;
-    $_SESSION['nombreRol'] = 'Super Administrador';
-    $_SESSION['foto'] = '';
-    $_SESSION['ultimo_inicio_sesion'] = $ahoraBD;
-    $_COOKIE=[
-      'TEMP'=>true
-    ];
+    $this->cargarVariablesSesionDePruebas();
     $this->esperoQueCargueElJS();
-    $I->setCookie('TEMP','true');
+    $I->setCookie('TEMP', 'true', ['path' => '/']);
   }
   public function meRedireccionoA(string $url, int $timeout = 15): void {
     $I = $this->getWebDriver();

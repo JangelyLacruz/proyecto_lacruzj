@@ -12,7 +12,7 @@ use Tests\Support\AcceptanceTester;
 final class pruebasInterfazUsuariosCest {
 
   public function verificarElementosLandingPage(AcceptanceTester $I): void {
-    $I->meRedireccionoA('/');
+    $I->cierroSesion();
     $I->verificoLaCargaDeLaImagen('.nav-logo-img');
     $elementosInteractivos = [
       '.nav-logo[href="#inicio"]',
@@ -145,6 +145,9 @@ final class pruebasInterfazUsuariosCest {
     $I->canceloLaAlertaSweetAlert();
     $I->abroElModal('.modalPreguntasSeguridad button[data-bs-target=".modalDatosUsuarios"]', '.modalDatosUsuarios');
     $I->cierroElModal('.modalDatosUsuarios .btn-close', '.modalDatosUsuarios');
+    $I->cierroSesion();
+  }
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

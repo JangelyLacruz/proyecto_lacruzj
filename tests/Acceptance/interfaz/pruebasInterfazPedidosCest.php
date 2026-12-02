@@ -106,7 +106,7 @@ final class pruebasInterfazPedidosCest {
       $I->cierroElModal('#cartOffcanvas .btn-close', '#cartOffcanvas');
     }
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

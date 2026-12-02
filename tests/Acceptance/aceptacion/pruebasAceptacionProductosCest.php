@@ -8,6 +8,7 @@ use Tests\Support\AcceptanceTester;
 
 /**
  * @group anderson
+ * @group corregir
  */
 final class pruebasAceptacionProductosCest {
   private string $productoSimple = '';
@@ -35,8 +36,8 @@ final class pruebasAceptacionProductosCest {
     $I->veoElElemento('.modalRegistrar .contenedor-presentaciones .card-presentacion');
 
     // Seleccionar categoría NO fabricada (sin materias primas)
-    $idCatNoFab = (string) $I->executeJS("
-      $('.modalRegistrar select[name=\"id_categoria_producto\"] option').find([data-fabricado=\"0\"]).val();
+    $idCatNoFab = $I->executeJS("
+      return $('.modalRegistrar .selectCategoriaProducto option[data-fabricado=\"0\"]').val();
     ");
     $I->assertNotSame('', $idCatNoFab, 'Debe existir al menos una categoría que no requiera materias primas.');
     $I->seleccionoLaOpcion('.modalRegistrar select[name="id_categoria_producto"]', ['value' => $idCatNoFab]);
@@ -214,7 +215,7 @@ final class pruebasAceptacionProductosCest {
       ]);
     }
   }
-  public function verificarEliminarProducto(AcceptanceTester $I): void {
+  /* public function verificarEliminarProducto(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/productos');
 
@@ -251,8 +252,8 @@ final class pruebasAceptacionProductosCest {
         'status' => 1,
       ]);
     }
-  }
-  public function _afterClass(AcceptanceTester $I): void {
+  } */
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

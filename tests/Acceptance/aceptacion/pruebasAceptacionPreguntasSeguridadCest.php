@@ -77,7 +77,7 @@ final class pruebasAceptacionPreguntasSeguridadCest {
       'status' => 1,
     ], 'seguridad');
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

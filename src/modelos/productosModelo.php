@@ -140,7 +140,7 @@ class productosModelo extends conexion {
 
     return false;
   }
-  public function modificarStock(string $id_producto, float $cantidad, $conexionTransaction = null) {
+  public function modificarStock(string $id_producto, float $cantidad, $conexionTransaction = null, $commit= false) {
     try {
       $cn = $conexionTransaction ?? $this->conectar();
       $stmt = $cn->prepare("UPDATE productos SET stock_producto = stock_producto + :cant WHERE id_producto = :id");
@@ -148,6 +148,7 @@ class productosModelo extends conexion {
         ':cant' => $cantidad,
         ':id' => $id_producto
       ]);
+      if($commit) $this->commit();
       return true;
     } catch (\Throwable $th) {
       return $th->getMessage();

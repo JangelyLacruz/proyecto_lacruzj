@@ -228,7 +228,7 @@ jobs:
           path: tests/_output/
 
   despliegue_a_produccion:
-    # needs: [pruebas_codeception]
+    needs: [pruebas_codeception]
     runs-on: ubuntu-24.04
     steps:
       
@@ -284,7 +284,7 @@ jobs:
               ./ public_html/;
             bye
           "
-      
+
 
 
 

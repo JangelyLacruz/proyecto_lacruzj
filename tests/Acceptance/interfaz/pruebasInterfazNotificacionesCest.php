@@ -45,7 +45,7 @@ final class pruebasInterfazNotificacionesCest {
     $I->cliqueoElCampo('#notificacionesBtn');
     $I->waitForElementNotVisible('.dropdown-notificaciones.show', 10);
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

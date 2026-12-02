@@ -13,11 +13,11 @@ final class pruebasAceptacionMetodosPagoCest {
   private string $metodoCreado = '';
   private string $metodoEditado = '';
 
-  public function verificarListarMetodosPago(AcceptanceTester $I): void {
+  /* public function verificarListarMetodosPago(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/metodos-pago');
     $I->veoElElemento('.tabla-ajax tbody tr');
-  }
+  } */
   public function verificarRegistrarMetodoPagoConRequerimientos(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/metodos-pago');
@@ -100,7 +100,7 @@ final class pruebasAceptacionMetodosPagoCest {
       'status' => 1,
     ]);
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

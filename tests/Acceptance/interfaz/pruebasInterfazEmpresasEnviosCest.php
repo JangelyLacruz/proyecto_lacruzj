@@ -46,7 +46,7 @@ final class pruebasInterfazEmpresasEnviosCest {
       $I->cierroElModal('.modalActualizar button[data-bs-dismiss="modal"]', '.modalActualizar');
     }
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

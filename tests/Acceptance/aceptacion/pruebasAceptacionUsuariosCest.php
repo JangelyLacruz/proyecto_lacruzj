@@ -90,7 +90,7 @@ final class pruebasAceptacionUsuariosCest {
     $I->cliqueoElCampo('.modalPreguntasSeguridad button[type="submit"]');
     $I->confirmoLaAlertaSweetAlert();
   }
-  public function _afterClass(AcceptanceTester $I): void {
-    $I->resetCookie('TEMP');
-  }
+  /* public function cierroLaSesion(AcceptanceTester $I): void {
+    $I->cierroSesion();
+  } */
 }

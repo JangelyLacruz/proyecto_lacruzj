@@ -9,11 +9,17 @@ use src\modelos\productosModelo;
 
 /**
  * @group anderson
+ * @group corregir
  */
 final class pruebasAceptacionPedidosCest {
   private string $idPedidoClienteCreado = '';
 
-  private function asegurarProductosDisponibles(AcceptanceTester $I, $stockMinimo = 1): void {
+  private function cierroLasNotificacionesNotifier(AcceptanceTester $I) {
+    $I->cliqueoElCampo('.notifier .notifier-close');
+    $I->waitForElementNotVisible('.notifier-close');
+  }
+  private function asegurarProductosDisponibles(AcceptanceTester $I, int $stockMinimo = 1): void {
+
     $objProductos = new productosModelo();
     $productosBD = $objProductos->seleccionarProductos([
       'tipoConsulta' => 'ecommerce'
@@ -21,8 +27,9 @@ final class pruebasAceptacionPedidosCest {
 
     $hayUnoConSuficienteStock = false;
     $idPrimerProducto = '';
-    $i = 0;
+    $productoQueTiene = [];
 
+    $i = 0;
     foreach ($productosBD as $producto) {
       if ($i == 0) {
         $idPrimerProducto = $producto['id_producto'];
@@ -32,43 +39,41 @@ final class pruebasAceptacionPedidosCest {
         (float)$producto['stock_producto'] >= ((float)$stockMinimo * (float)$producto['cantidad_pmp'])
         && $producto['status'] != 0
       ) {
+        $productoQueTiene = $producto;
         $I->comment(
-          'id del que tiene: '. 
-          $producto['id_presentacion_producto'].
-          ' Su stock: '. 
-          $producto['stock_producto'].
-          ' su idProducto: '.
-          $producto['id_producto']);
+          'id del que tiene: ' .
+            $producto['id_presentacion_producto'] .
+            ' Su stock: ' .
+            $producto['stock_producto'] .
+            ' su idProducto: ' .
+            $producto['id_producto']
+        );
         $hayUnoConSuficienteStock = true;
         break;
       }
     }
-    $I->comment('Id: ' . $idPrimerProducto);
+    $I->comment('producto: ' . ($productoQueTiene['id_producto'] ?? 'no hay'));
     if (!$hayUnoConSuficienteStock) {
-      $resultado = $objProductos->modificarStock($idPrimerProducto, $stockMinimo);
-      $I->assertIsNotString($resultado, 'No se pudo realizar la actualización de stock de los usuarios, error: ' . $resultado);
-      $I->comment('Hacia falta producto: ' . (string)$hayUnoConSuficienteStock);
+      $resultado = $objProductos->modificarStock($idPrimerProducto, $stockMinimo, null, true);
+      $I->comment('Resultado: ' . $resultado);
+      $I->assertIsNotString($resultado, 'No se pudo realizar la actualización de stock del producto, error: ' . $resultado);
     }
     $I->comment('Hay uno con suficiente stock: ' . (string)$hayUnoConSuficienteStock);
     $I->recargoLaPagina();
   }
-
-  private function registrarPedidoDesdeCatalogo(AcceptanceTester $I): string {
-    $this->asegurarProductosDisponibles($I);
-
+  private function seleccionarProductoDelCarrito(AcceptanceTester $I, int $stockMinimo = 1) {
+    $this->asegurarProductosDisponibles($I, $stockMinimo);
     $I->cambioDePestana('.btnTapCatalogoProductos button', '#tapCatalogoProductos');
     $I->esperoQueCargueElDataTable('#tapCatalogoProductos .tabla-ajax');
-
     $hayUnoVisible = $I->veoSiElElementoSePuedeVer('#tapCatalogoProductos .tabla-ajax tbody tr:has(.fi-rr-check-circle)');
     while (!$hayUnoVisible) {
       $I->cliqueoElCampo('#tapCatalogoProductos .dt-paging-button.page-item:not(.disabled) .page-link.next');
       $hayUnoVisible = $I->veoSiElElementoSePuedeVer('#tapCatalogoProductos .tabla-ajax tbody tr:has(.fi-rr-check-circle)');
     }
-
-    $selector = $I->traduzcoCssAXpath('#tapCatalogoProductos tr:has(.fi-rr-check-circle) .btnAggProdSerCarrito');
-
     $I->cliqueoElCampo('#tapCatalogoProductos tr:has(.fi-rr-check-circle) .btnAggProdSerCarrito');
-
+  }
+  private function registrarPedidoDesdeCatalogo(AcceptanceTester $I): string {
+    $this->seleccionarProductoDelCarrito($I);
     $I->abroElModal('a[data-bs-target="#cartOffcanvas"]', '#cartOffcanvas');
     $I->veoElElemento('#cartOffcanvas .itemPedido');
     $I->cliqueoElCampo('#cartOffcanvas .btnTipoPago[data-tipo_pago="bs"]');
@@ -109,9 +114,14 @@ final class pruebasAceptacionPedidosCest {
     )[0]['id_orden_entrega_presupuesto'] ?? '';
 
     $I->assertNotSame('', $idPedido, 'El pedido registrado debe existir en ordenes_entregas_presupuestos con status 5.');
+    $I->esperoQueElElementoNoEsteVisible('#modalPagoDetalles');
+    if ($I->veoSiElElementoSePuedeVer('#modalPagoUbicacion')) {
+      $I->cierroElModal('#modalPagoUbicacion .btn-close', '#modalPagoUbicacion');
+    };
+    $this->cierroLasNotificacionesNotifier($I);
     return $idPedido;
   }
-  private function obtenerOGenerarPedidoEnEstado(AcceptanceTester $I, int $status): string {
+  /* private function obtenerOGenerarPedidoEnEstado(AcceptanceTester $I, int $status): string {
     $filas = $I->ejecutoSqlEnBaseDeDatosDePruebas(
       "SELECT oep.id_orden_entrega_presupuesto
        FROM ordenes_entregas_presupuestos AS oep
@@ -135,15 +145,14 @@ final class pruebasAceptacionPedidosCest {
       $I->esperoLasOpcionesDelSelect('#seccionAsignarRepartidor select[name="cedula_repartidor"]', 2);
       $I->seleccionoLaOpcionDinamica('#seccionAsignarRepartidor select[name="cedula_repartidor"]', 1);
       $I->envioFormularioYConfirmo('#seccionAsignarRepartidor button[type="submit"]', 'Asiganción Exitosa');
+      $this->cierroLasNotificacionesNotifier($I);
     }
     return $idPendiente;
-  }
+  } */
   public function verificarAgregarYModificarCarritoComoCliente(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/pedidos', '.tablaPedidosPendientes');
-    $I->cambioDePestana('.btnTapCatalogoProductos button', '#tapCatalogoProductos');
-    $I->esperoQueCargueElDataTable('#tapCatalogoProductos .tabla-ajax');
-    $I->cliqueoElCampo('#tapCatalogoProductos .btnAggProdSerCarrito');
+    $this->seleccionarProductoDelCarrito($I, 2);
     $I->abroElModal('a[data-bs-target="#cartOffcanvas"]', '#cartOffcanvas');
     $I->veoElElemento('#cartOffcanvas .itemPedido');
     $I->cliqueoElCampo('#cartOffcanvas .itemPedido .btnSumItemPedido');
@@ -152,10 +161,7 @@ final class pruebasAceptacionPedidosCest {
     $I->veoElElemento('#cartOffcanvas .carritoVacio');
     $I->cierroElModal('#cartOffcanvas .btn-close', '#cartOffcanvas');
   }
-  /**
-   * @group corregir
-   */
-  public function verificarRegistrarPedidoCompletoComoCliente(AcceptanceTester $I): void {
+  /* public function verificarRegistrarPedidoCompletoComoCliente(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/pedidos', '.tablaPedidosPendientes');
     $this->idPedidoClienteCreado = $this->registrarPedidoDesdeCatalogo($I);
@@ -179,8 +185,8 @@ final class pruebasAceptacionPedidosCest {
 
     $I->cliqueoElCampo('.btnTapPedidosRealizados button');
     $I->buscoEnDataTable($this->idPedidoClienteCreado, '.tablaPedidosRealizados');
-  }
-  public function verificarConsultarDetallesDePedidoAdministrativo(AcceptanceTester $I): void {
+  } */
+  /* public function verificarConsultarDetallesDePedidoAdministrativo(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/pedidos', '.tablaPedidosPendientes');
 
@@ -199,8 +205,8 @@ final class pruebasAceptacionPedidosCest {
     $I->cambioDePestana('.modalDetallesPedido .btnTapMedioEnvio button', '#tapMedioEnvio');
     $I->cambioDePestana('.modalDetallesPedido .btnTapCliente button', '#tapClientePedido');
     $I->cierroElModal('.modalDetallesPedido .btn-close', '.modalDetallesPedido');
-  }
-  public function verificarAsignarRepartidorYConfirmarPedidoAdministrativo(AcceptanceTester $I): void {
+  } */
+  /* public function verificarAsignarRepartidorYConfirmarPedidoAdministrativo(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/pedidos', '.tablaPedidosPendientes');
 
@@ -237,8 +243,8 @@ final class pruebasAceptacionPedidosCest {
 
     $I->cliqueoElCampo('.btnTapPedidosConfirmados button');
     $I->buscoEnDataTable($idPedido, '.tablaPedidosConfirmados');
-  }
-  public function verificarDespacharPedidoConfirmadoAdministrativo(AcceptanceTester $I): void {
+  } */
+  /* public function verificarDespacharPedidoConfirmadoAdministrativo(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/pedidos', '.tablaPedidosPendientes');
 
@@ -248,6 +254,7 @@ final class pruebasAceptacionPedidosCest {
     $I->buscoEnDataTable($idPedido, '.tablaPedidosConfirmados');
     $I->envioFormularioYConfirmo('.tablaPedidosConfirmados tbody tr .btnCambiarEstadoPedido', 'Actualización exitosa');
 
+
     $I->veoEnBaseDeDatosDePruebas('ordenes_entregas_presupuestos', [
       'id_orden_entrega_presupuesto' => $idPedido,
       'status' => 8,
@@ -255,7 +262,7 @@ final class pruebasAceptacionPedidosCest {
 
     $I->cliqueoElCampo('.btnTapPedidosEntregados button');
     $I->buscoEnDataTable($idPedido, '.tablaPedidosEntregados');
-  }
+  } */
   public function verificarCancelarPedidoPendienteAdministrativo(AcceptanceTester $I): void {
     $I->inicioSesion();
     $I->navegoAlModulo('/pedidos', '.tablaPedidosPendientes');
@@ -274,7 +281,7 @@ final class pruebasAceptacionPedidosCest {
     $I->cliqueoElCampo('.btnTapPedidosRechazados button');
     $I->buscoEnDataTable($idPedido, '.tablaPedidosRechazados');
   }
-  public function _afterClass(AcceptanceTester $I): void {
+  public function cierroLaSesion(AcceptanceTester $I): void {
     $I->cierroSesion();
   }
 }

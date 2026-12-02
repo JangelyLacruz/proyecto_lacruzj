@@ -883,7 +883,7 @@ trait traitModelo {
   public function redireccionarUsuario($sinRedireccion = null) {
     if (!isset($_GET['views']) || empty($_GET['views'])) {
       $_SESSION['url1'] = "landing";
-      require_once "src/controladores/othersControlador.php";; 
+      require_once "src/controladores/othersControlador.php";;
       $_SESSION['vistaActual'] = 'landing';
     } else {
       $objPermisos = new accesosModelo();
@@ -1461,18 +1461,25 @@ trait traitModelo {
     ] = $instrucciones;
     $BD = $instrucciones['BD'] ?? NULL;
 
+    $codigo = 1;
+    $datetime = date("yz");
+
     $resultado = $this->objetoBD->seleccionarDatos2([
       'eliminadosYVigentes' => true,
       'campos' => $campoID,
       'tabla' => $tablaBD,
+      'WHERE' => [
+        $campoID => [
+          'LIKE' => $prefijo . '-' . $datetime . '-%'
+        ]
+      ],
       'BD' => $BD,
       'ORDER' => $campoID . ' DESC',
+      'FOR_UPDATE' => $tablaBD,
       'LIMIT' => 1,
-      'FOR_UPDATE' => $tablaBD
     ]);
 
-    $codigo = 1;
-    $datetime = date("yz");
+
 
     //Para que se reinicie diario
     if ($resultado->rowCount() > 0) {
